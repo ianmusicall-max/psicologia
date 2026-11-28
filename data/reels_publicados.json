@@ -429,5 +429,18 @@
   },
   "publicado": true,
   "cuando": "2026-11-27T19:16:59"
+ },
+ "2026-11-28": {
+  "video": "fam-04.mp4",
+  "titulo": "Que un límite les moleste no significa que esté mal puesto. Significa que antes no había ninguno.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/1422511249657223",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/17899733751414743",
+   "youtube": "https://youtube.com/shorts/G_w86W6ym7o",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-11-28T16:24:17"
  }
 }
