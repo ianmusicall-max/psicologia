@@ -853,6 +853,29 @@ class TestLasIlustracionesDeIA(unittest.TestCase):
         self.assertEqual(len(self.pedidas), 1)
         self.assertEqual(self.pedidas[0][0], "sk-prueba")
 
+    def test_el_pedido_no_lleva_background_transparent(self):
+        """`gpt-image-2` no tiene `background: "transparent"` -eso era de
+        `gpt-image-1`, retirado-, y pedirlo hace que la API conteste 400. Se
+        vio en el servidor, en un turno real: el post salió sin el dibujo.
+        Esta prueba fija que el cuerpo del pedido no vuelva a llevarlo."""
+        with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "sk-prueba"}):
+            ilustraciones.ilustracion_de(self.frase, self.tema, cache=self.cache,
+                                         pedir=self._pedir)
+        self.assertNotIn("background", self.pedidas[0][1])
+        # El pedido de un fondo blanco, en cambio, va en el TEXTO del encargo:
+        # es lo que `_recortar_blanco` necesita para poder sacarlo despues.
+        self.assertIn("white", self.pedidas[0][1]["prompt"].lower())
+
+    def test_recortar_blanco_deja_transparente_el_fondo_y_opaco_el_dibujo(self):
+        fondo_blanco = Image.new("RGB", (40, 40), (255, 255, 255))
+        ImageDraw.Draw(fondo_blanco).rectangle([10, 10, 29, 29], fill=(20, 60, 90))
+        buf = io.BytesIO()
+        fondo_blanco.save(buf, format="PNG")
+        recortada = Image.open(io.BytesIO(ilustraciones._recortar_blanco(buf.getvalue())))
+        self.assertEqual(recortada.mode, "RGBA")
+        self.assertEqual(recortada.getpixel((2, 2))[3], 0, "el fondo blanco quedo opaco")
+        self.assertEqual(recortada.getpixel((20, 20))[3], 255, "el dibujo quedo transparente")
+
     def test_no_vuelve_a_pedir_si_ya_esta_guardada(self):
         with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "sk-prueba"}):
             ilustraciones.ilustracion_de(self.frase, self.tema, cache=self.cache, pedir=self._pedir)

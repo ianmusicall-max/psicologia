@@ -15,9 +15,12 @@ vez por frase.
 from __future__ import annotations
 
 import base64
+import io
 import os
 from pathlib import Path
 from typing import Callable, Optional
+
+from PIL import Image, ImageChops
 
 from .frases import Frase, Tema
 
@@ -35,6 +38,12 @@ TAMANO = "1024x1024"
 # El estilo es UNA frase fija y no algo que cada llamada arme distinto: si el
 # encargo cambiara de una frase a otra, 243 ilustraciones no se leerían como
 # la misma página. Lo único que cambia por frase es la ESCENA.
+#
+# `gpt-image-2` no tiene `background: "transparent"` -eso era de `gpt-image-1`,
+# retirado el 2026-10-23, y pedirlo hace que la API conteste 400-: se verificó
+# en el servidor, con el turno real de las 16h del 2026-11-28, que publicó la
+# frase pero sin el dibujo por este motivo. En su lugar se pide un fondo BLANCO
+# PURO y se recorta a transparencia después, en `_recortar_blanco`.
 ESTILO = (
     "Minimalist flat vector illustration, in the style of a modern editorial "
     "icon: simple geometric shapes, clean lines, generous negative space, "
@@ -43,8 +52,40 @@ ESTILO = (
     "palette (dusty terracotta, warm cream, soft navy ink, warm gray), the "
     "same family of colors across every illustration of this set. Centered "
     "composition, the subject small and simple enough to read at thumbnail "
-    "size. Transparent background."
+    "size. On a solid, perfectly flat pure white (#FFFFFF) background: no "
+    "scene, no floor, no shadow, no gradient and nothing else behind the "
+    "subject, so the white can be removed afterward."
 )
+
+# Por debajo de BLANCO_FONDO (en el canal más bajo de r,g,b) es el dibujo;
+# por encima de BLANCO_SUJETO es el fondo que se pidió blanco; entre los dos,
+# una rampa lineal para que el borde no quede dentado. Una ilustración que de
+# verdad use "warm cream" como color propio pierde un poco de opacidad ahí,
+# pero ese tono es casi el mismo que el papel del flyer, así que no se nota.
+BLANCO_FONDO = 250
+BLANCO_SUJETO = 225
+
+
+def _recortar_blanco(crudo: bytes) -> bytes:
+    """El PNG que mandó OpenAI (opaco, fondo blanco) con transparencia en vez
+    de blanco, para poder pegarlo sin que se note el cuadrado."""
+    img = Image.open(io.BytesIO(crudo)).convert("RGB")
+    r, g, b = img.split()
+    minimo = ImageChops.darker(ImageChops.darker(r, g), b)
+
+    def _mapa(v):
+        if v >= BLANCO_FONDO:
+            return 0
+        if v <= BLANCO_SUJETO:
+            return 255
+        return round(255 * (BLANCO_FONDO - v) / (BLANCO_FONDO - BLANCO_SUJETO))
+
+    alfa = minimo.point(_mapa)
+    rgba = img.convert("RGBA")
+    rgba.putalpha(alfa)
+    salida = io.BytesIO()
+    rgba.save(salida, format="PNG")
+    return salida.getvalue()
 
 
 class IlustracionError(RuntimeError):
@@ -125,12 +166,11 @@ def ilustracion_de(frase: Frase, tema: Tema, cache: Optional[Path] = None,
         "prompt": _escena(frase, tema),
         "size": TAMANO,
         "quality": CALIDAD,
-        "background": "transparent",
     })
     archivo = _archivo(frase.id, cache)
     archivo.parent.mkdir(parents=True, exist_ok=True)
     tmp = archivo.with_suffix(".parcial")
-    tmp.write_bytes(crudo)
+    tmp.write_bytes(_recortar_blanco(crudo))
     tmp.replace(archivo)
     return archivo
 
