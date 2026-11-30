@@ -46,13 +46,13 @@ pagina:
   #
   instagram_horas: [12]
 
-  # Frases de Facebook cada dos horas, de 08:00 a 22:00 (hora de Lima).
-  horas: [8, 10, 12, 14, 16, 18, 20, 22]
+  # Frases de Facebook cada tres horas (hora de Lima).
+  horas: [0, 3, 6, 9, 12, 15, 18, 21]
   arranque: []
   posts_por_dia: 8
 
-  # Las historias conservan sus ocho turnos.
-  historias_horas: [8, 10, 12, 14, 16, 18, 20, 22]
+  # Cada historia acompaña al flyer de su turno.
+  historias_horas: [0, 3, 6, 9, 12, 15, 18, 21]
 
   # Mientras dure la prueba, cada post del dia sale con un estilo distinto, y
   # el reparto se corre un lugar cada dia para que cada estilo pase por todas

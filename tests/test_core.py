@@ -1803,7 +1803,8 @@ class TestLaPrueba(unittest.TestCase):
         # una corrida anterior al primer turno del día, porque ahí no hay nada
         # atrasado que recuperar.
         mod = _turno()
-        with mock.patch.object(facebook, "publicar", side_effect=AssertionError("publicó")), \
+        with mock.patch.object(parrilla, "horas_del_dia", return_value=[8, 10]), \
+                mock.patch.object(facebook, "publicar", side_effect=AssertionError("publicó")), \
                 mock.patch("builtins.print"):
             self.assertEqual(mod.main(["--ahora", "2026-10-23T07"]), 0)
 
@@ -1880,8 +1881,8 @@ class TestLaPrueba(unittest.TestCase):
     def test_ocho_turnos_de_frases_y_ocho_de_historias(self):
         p = config.cargar()
         hoy = date(2026, 11, 30)
-        self.assertEqual(parrilla.horas_del_dia(p, hoy, hoy), list(range(8, 23, 2)))
-        self.assertEqual(p.historias_horas, list(range(8, 23, 2)))
+        self.assertEqual(parrilla.horas_del_dia(p, hoy, hoy), list(range(0, 24, 3)))
+        self.assertEqual(p.historias_horas, list(range(0, 24, 3)))
         self.assertEqual([h for h in p.horas if p.instagram_en(h)], [12])
 
 
