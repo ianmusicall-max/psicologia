@@ -442,5 +442,18 @@
   },
   "publicado": true,
   "cuando": "2026-11-28T16:24:17"
+ },
+ "2026-11-29": {
+  "video": "ami-04.mp4",
+  "titulo": "Las amistades casi nunca se terminan. Se dejan de contestar.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/1435122855272453",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/18118196081231453",
+   "youtube": "https://youtube.com/shorts/WxkWnWzUnl4",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-11-29T20:01:16"
  }
 }
