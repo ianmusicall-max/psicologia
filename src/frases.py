@@ -429,7 +429,7 @@ def caption_de_tema(tema: Tema, pagina: Pagina) -> str:
 
 
 def caption(frase: Frase, tema: Tema, pagina: Pagina) -> str:
-    """La reflexión, el pie si el tema es sensible y los hashtags.
+    """La pregunta si se configuró, la reflexión, el pie y los hashtags.
 
     **La frase NO va en el caption**, y es a propósito: ya está en el flyer,
     grande, que es lo primero que se ve. Repetida, se come los dos renglones
@@ -437,8 +437,10 @@ def caption(frase: Frase, tema: Tema, pagina: Pagina) -> str:
     puede decir algo que la imagen todavía no dijo. Quien lee el caption ya
     leyó la frase.
     """
-    partes = [frase.reflexion]
-    if tema.es_sensible(frase) and pagina.pie_sensible:
+    sensible = tema.es_sensible(frase)
+    pregunta = "" if sensible else pagina.preguntas.get(tema.tema, "")
+    partes = [pregunta, frase.reflexion]
+    if sensible and pagina.pie_sensible:
         partes.append(pagina.pie_sensible)
     partes.append(" ".join(hashtags(tema, pagina)))
     return "\n\n".join(p for p in partes if p)

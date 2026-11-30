@@ -106,17 +106,17 @@ MAN_FUENTE = "Kalam-Regular.ttf"
 # de la fuente. Un pelo de más en cada letra es lo que lo separa de "una
 # tipografía que imita letra". Subirlo convierte el lapicero en plumón: ahí
 # está la diferencia con `Kalam-Bold`, que se descartó por eso.
-MAN_TRAZO = 0.0
+MAN_TRAZO = 0.008
 # Cuánto se mueve cada palabra respecto del renglón, en partes del cuerpo.
 MAN_PULSO = 0.016
-# La columna es ANGOSTA a propósito: con el margen de los otros estilos la
+# La columna manuscrita es angosta: con el margen de los otros estilos la
 # frase sale en dos renglones largos y deja de parecer escrita a mano.
-MAN_MARGEN = 180
+MAN_MARGEN = 156
 MAN_ZONA_Y, MAN_ZONA_ALTO = 300, 760
 MAN_INTERLINEA = 1.30
 MAN_MAXIMO, MAN_MINIMO = 104, 40
 MAN_FIRMA, MAN_FIRMA_Y = 34, H - 120
-FOTO_MARGEN, FOTO_ALTO = 24, 780
+FOTO_MARGEN, FOTO_ALTO = 36, 720
 MAN_RAYA_PUNTOS = 9             # en cuántos tramos se quiebra el subrayado
 # El papel envejecido (2026-11-05, pedido con una foto de referencia). Lo
 # que tiene la referencia es GRANO -la fibra del papel, claro y oscuro al
@@ -492,7 +492,7 @@ def _estilo_manuscrito(draw, frase, tema, pagina, e, c, *, foto=False, ilustraci
       ser de la página.
     - **La palabra destacada no cambia de color: va subrayada.** Un plumón
       tiene un color solo. Por eso este estilo no usa `acento`.
-    - **La columna es angosta** (`MAN_MARGEN`, 180 contra 96). Es lo que
+    - **La columna es angosta**. Es lo que
       parte la frase en renglones cortos; con el margen de los otros estilos
       salen dos renglones largos y el efecto se pierde.
 
@@ -515,7 +515,7 @@ def _estilo_manuscrito(draw, frase, tema, pagina, e, c, *, foto=False, ilustraci
         zona_alto = MAN_FIRMA_Y - 50 - zona_y
     else:
         zona_y, zona_alto = MAN_ZONA_Y, MAN_ZONA_ALTO
-    maximo = 76 if foto else MAN_MAXIMO
+    maximo = 82 if foto else MAN_MAXIMO
     ancho = (W - 2 * margen) * e
     for tam in range(maximo, MAN_MINIMO - 1, -2):
         f = _fuente(MAN_FUENTE, tam * e)
