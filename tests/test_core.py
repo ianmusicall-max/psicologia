@@ -1805,7 +1805,7 @@ class TestLaPrueba(unittest.TestCase):
         mod = _turno()
         with mock.patch.object(facebook, "publicar", side_effect=AssertionError("publicó")), \
                 mock.patch("builtins.print"):
-            self.assertEqual(mod.main(["--ahora", "2026-10-23T06"]), 0)
+            self.assertEqual(mod.main(["--ahora", "2026-10-23T07"]), 0)
 
     def test_el_turno_que_se_perdio_sale_en_la_corrida_siguiente(self):
         # El caso que dejó la página dos días sin publicar: la parrilla son
@@ -1877,10 +1877,10 @@ class TestLaPrueba(unittest.TestCase):
         self.assertFalse(mod.ya_salio_en_esta_hora(ya, datetime(2026, 10, 23, 10)))
         self.assertFalse(mod.ya_salio_en_esta_hora(ya, datetime(2026, 10, 24, 8)))
 
-    def test_dieciseis_turnos_de_frases_y_ocho_de_historias(self):
+    def test_ocho_turnos_de_frases_y_ocho_de_historias(self):
         p = config.cargar()
         hoy = date(2026, 11, 30)
-        self.assertEqual(parrilla.horas_del_dia(p, hoy, hoy), list(range(7, 23)))
+        self.assertEqual(parrilla.horas_del_dia(p, hoy, hoy), list(range(8, 23, 2)))
         self.assertEqual(p.historias_horas, list(range(8, 23, 2)))
         self.assertEqual([h for h in p.horas if p.instagram_en(h)], [12])
 
