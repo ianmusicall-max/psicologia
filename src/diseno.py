@@ -62,6 +62,7 @@ ESPACIADO = 3          # entre letras del encabezado
 # 243 frases en los cuatro estilos antes de subirlo: ninguna se queda sin
 # entrar ni con este tamaño.
 ILUS_LADO = 280
+ILUS_ANCHO = 460
 ILUS_AIRE = 20
 RECORTE_ILUS = (ILUS_LADO + 2 * ILUS_AIRE) - (PIE_Y - (ZONA_Y + ZONA_ALTO))
 ILUS_Y = PIE_Y - ILUS_AIRE - ILUS_LADO // 2
@@ -577,8 +578,9 @@ def _pegar_ilustracion(img: Image.Image, ruta: Path, e: int, cx: int, cy: int) -
     """
     lado = ILUS_LADO * e
     with Image.open(ruta) as original:
-        ilus = original.convert("RGBA").resize((lado, lado), Image.Resampling.LANCZOS)
-    img.paste(ilus, (cx * e - lado // 2, cy * e - lado // 2), ilus)
+        ilus = ImageOps.contain(original.convert("RGBA"), (ILUS_ANCHO * e, lado),
+                                Image.Resampling.LANCZOS)
+    img.paste(ilus, (cx * e - ilus.width // 2, cy * e - ilus.height // 2), ilus)
 
 
 def _rotar(lista: List, dia, hora: int, horas: Optional[List[int]] = None):

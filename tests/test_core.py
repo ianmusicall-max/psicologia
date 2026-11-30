@@ -842,7 +842,11 @@ class TestLasIlustracionesDeIA(unittest.TestCase):
         # Lo mismo que un flyer cortado a mitad de escritura: un .png de 0
         # bytes es lo que deja una corrida que se cortó, y usarlo tal cual
         # sería pegar una imagen vacía en el flyer.
-        (self.cache / ("%s.png" % self.frase.id)).write_bytes(b"")
+        ilustraciones._archivo(self.frase.id, self.cache).write_bytes(b"")
+        self.assertIsNone(ilustraciones.guardada(self.frase.id, self.cache))
+
+    def test_el_dibujo_anterior_no_se_usa_como_vineta(self):
+        (self.cache / f"{self.frase.id}.png").write_bytes(b"anterior")
         self.assertIsNone(ilustraciones.guardada(self.frase.id, self.cache))
 
     def test_pide_y_guarda_cuando_no_hay_cache(self):
