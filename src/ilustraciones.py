@@ -39,6 +39,13 @@ TAMANO = "1024x1024"
 # encargo cambiara de una frase a otra, 243 ilustraciones no se leerían como
 # la misma página. Lo único que cambia por frase es la ESCENA.
 #
+# SIEMPRE personas, nunca un objeto solo (una puerta, una planta): lo pidió el
+# usuario el 2026-11-30, con la misma foto de referencia del principio (una
+# pareja sentada, estilo flat) para aclarar que ese es el tipo de dibujo que
+# quiere, no un ícono simbólico. `fam-04.png`, la primera que salió (una
+# puerta con huellas), es de antes de este pedido y quedó así: la frase ya se
+# publicó y el banco no repite ninguna, así que no hace falta rehacerla.
+#
 # `gpt-image-2` no tiene `background: "transparent"` -eso era de `gpt-image-1`,
 # retirado el 2026-10-23, y pedirlo hace que la API conteste 400-: se verificó
 # en el servidor, con el turno real de las 16h del 2026-11-28, que publicó la
@@ -46,15 +53,19 @@ TAMANO = "1024x1024"
 # PURO y se recorta a transparencia después, en `_recortar_blanco`.
 ESTILO = (
     "Minimalist flat vector illustration, in the style of a modern editorial "
-    "icon: simple geometric shapes, clean lines, generous negative space, "
-    "no outlines around the shapes, no gradients, no shading, no text, no "
-    "letters, no words, no logos, no watermark. A small warm and muted color "
-    "palette (dusty terracotta, warm cream, soft navy ink, warm gray), the "
-    "same family of colors across every illustration of this set. Centered "
-    "composition, the subject small and simple enough to read at thumbnail "
-    "size. On a solid, perfectly flat pure white (#FFFFFF) background: no "
-    "scene, no floor, no shadow, no gradient and nothing else behind the "
-    "subject, so the white can be removed afterward."
+    "icon, ALWAYS depicting one or two simple flat-style human figures "
+    "(people) in an everyday pose or moment -never an object alone, never a "
+    "symbol or icon with no person in it-. Simple rounded shapes, clean "
+    "lines, generous negative space, no outlines around the shapes, no "
+    "gradients, no shading, no faces with detailed features (simple flat "
+    "silhouettes or very minimal faces), no text, no letters, no words, no "
+    "logos, no watermark. A small warm and muted color palette (dusty "
+    "terracotta, warm cream, soft navy ink, warm gray), the same family of "
+    "colors across every illustration of this set. Centered composition, the "
+    "figures small and simple enough to read at thumbnail size. On a solid, "
+    "perfectly flat pure white (#FFFFFF) background: no scene, no floor, no "
+    "shadow, no gradient and nothing else behind the subject, so the white "
+    "can be removed afterward."
 )
 
 # Por debajo de BLANCO_FONDO (en el canal más bajo de r,g,b) es el dibujo;
@@ -116,15 +127,20 @@ def _escena(frase: Frase, tema: Tema) -> str:
     Se arma del título del capítulo y de las palabras destacadas de la frase
     y no del texto entero: el texto es un aforismo, no una descripción de
     escena, y pedirle al modelo que "ilustre" la frase tal cual suele volver
-    con un cartel o una persona hablando -lo primero lleva texto, que el
-    estilo prohíbe, y lo segundo no es lo que el usuario mostró de ejemplo-.
+    con un cartel -que lleva texto, y el estilo lo prohíbe-.
+
+    SIEMPRE personas, nunca un objeto solo: es lo que pidió el usuario el
+    2026-11-30, con la misma referencia del principio (una pareja sentada).
     """
     pistas = ", ".join(frase.destacar) if frase.destacar else tema.titulo
-    return ("A simple symbolic scene about \"%s\" (chapter: %s). Depict the "
-            "idea through a small universal scene or object, metaphorically: "
-            "for example two small figures, a plant, a path, hands, a house, "
-            "a door, whatever best represents the idea without literally "
-            "drawing words. %s" % (pistas, tema.titulo, ESTILO))
+    return ("A simple scene about \"%s\" (chapter: %s), with one or two "
+            "simple flat-illustrated people whose pose, gesture or distance "
+            "from each other captures the feeling -for example sitting "
+            "together, standing back to back, one reaching toward the "
+            "other, someone alone looking out, two people walking apart or "
+            "together- always people, metaphorically, never a plain object "
+            "or symbol without a person in it and without literally drawing "
+            "words. %s" % (pistas, tema.titulo, ESTILO))
 
 
 def _pedir(clave: str, cuerpo: dict) -> bytes:

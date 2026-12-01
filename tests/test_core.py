@@ -923,6 +923,16 @@ class TestLasIlustracionesDeIA(unittest.TestCase):
         self.assertTrue(otra_escena.endswith(ilustraciones.ESTILO))
         self.assertNotEqual(una_escena, otra_escena)
 
+    def test_siempre_pide_personas_y_no_un_objeto_solo(self):
+        """Lo pidió el usuario el 2026-11-30, con la misma referencia del
+        principio: nunca un ícono u objeto sin gente -una puerta, una
+        planta-, siempre una o dos personas."""
+        escena = ilustraciones._escena(self.frase, self.tema)
+        self.assertIn("people", escena.lower())
+        self.assertIn("people", ilustraciones.ESTILO.lower())
+        self.assertIn("never a plain object or symbol without a person",
+                      escena.lower().replace("\n", " "))
+
 
 class TestElLibro(unittest.TestCase):
 
