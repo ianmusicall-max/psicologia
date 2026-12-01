@@ -70,3 +70,39 @@
   credito: Biblioteca del Congreso de Estados Unidos
   foto_fuente: https://www.loc.gov/pictures/item/2013650407/
   licencia: Dominio público
+
+- id: mundo-07
+  lugar: "Machupicchu, Perú"
+  texto: "En Machupicchu, los incas levantaron andenes que parecen escalones en la montaña."
+  destacar: [escalones en la montaña]
+  detalle: "Desde arriba se ve cómo los muros y las terrazas siguen la forma de la ladera. La ciudadela está a más de 2.400 metros de altitud, entre los Andes y la Amazonía."
+  pregunta: "¿En qué lugar del Perú te quedaste un rato mirando el paisaje antes de seguir caminando?"
+  fuente: https://whc.unesco.org/en/list/274/
+  foto: ../assets/curiosidades/machupicchu.jpg
+  credito: F Delventhal
+  foto_fuente: https://commons.wikimedia.org/wiki/File:Andenes_at_Machu_Picchu.jpg
+  licencia: "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/"
+
+- id: mundo-08
+  lugar: "Salar de Uyuni, Bolivia"
+  texto: "Una capa fina de agua basta para que el salar de Uyuni refleje el cielo."
+  destacar: [refleje el cielo]
+  detalle: "En la foto, las nubes del atardecer se ven también bajo el horizonte. El reflejo aparece cuando el agua cubre la superficie plana del salar."
+  pregunta: "¿Qué atardecer recuerdas por los colores que tenía?"
+  fuente: https://science.nasa.gov/earth/earth-observatory/a-salt-bath-in-bolivia-149502/
+  foto: ../assets/curiosidades/uyuni.jpg
+  credito: YoshiVic
+  foto_fuente: https://commons.wikimedia.org/wiki/File:Salar_de_Uyuni_lake.jpg
+  licencia: "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/"
+
+- id: mundo-09
+  lugar: "Calzada del Gigante, Irlanda del Norte"
+  texto: "En esta costa, miles de columnas de basalto parecen adoquines junto al mar."
+  destacar: [parecen adoquines]
+  detalle: "La Calzada del Gigante reúne unas 40.000 columnas de roca volcánica. Vistas desde arriba, las caras de las columnas encajan como las piezas de un pavimento."
+  pregunta: "¿Qué forma curiosa has encontrado alguna vez en una roca?"
+  fuente: https://whc.unesco.org/en/list/369/
+  foto: ../assets/curiosidades/calzada-del-gigante.jpg
+  credito: Ajay Suresh
+  foto_fuente: "https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_-_Basalt_Columns_(49527744158).jpg"
+  licencia: "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/"
