@@ -464,5 +464,18 @@
   },
   "publicado": false,
   "cuando": "2026-11-30T20:00:11"
+ },
+ "2026-12-01": {
+  "video": "int-04.mp4",
+  "titulo": "Más frecuencia no es más felicidad. Pasada una vez por semana, el número deja de sumar.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/1135513959096211",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/17888927745690583",
+   "youtube": "https://youtube.com/shorts/-M4y2K1hlc0",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-01T05:43:34"
  }
 }
