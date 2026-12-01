@@ -842,7 +842,11 @@ class TestLasIlustracionesDeIA(unittest.TestCase):
         # Lo mismo que un flyer cortado a mitad de escritura: un .png de 0
         # bytes es lo que deja una corrida que se cortó, y usarlo tal cual
         # sería pegar una imagen vacía en el flyer.
-        (self.cache / ("%s.png" % self.frase.id)).write_bytes(b"")
+        ilustraciones._archivo(self.frase.id, self.cache).write_bytes(b"")
+        self.assertIsNone(ilustraciones.guardada(self.frase.id, self.cache))
+
+    def test_el_dibujo_anterior_no_se_usa_como_vineta(self):
+        (self.cache / f"{self.frase.id}.png").write_bytes(b"anterior")
         self.assertIsNone(ilustraciones.guardada(self.frase.id, self.cache))
 
     def test_pide_y_guarda_cuando_no_hay_cache(self):
@@ -925,13 +929,15 @@ class TestLasIlustracionesDeIA(unittest.TestCase):
 
     def test_siempre_pide_personas_y_no_un_objeto_solo(self):
         """Lo pidió el usuario el 2026-11-30, con la misma referencia del
-        principio: nunca un ícono u objeto sin gente -una puerta, una
-        planta-, siempre una o dos personas."""
+        principio: nunca un ícono u objeto sin gente -un banco vacío, una
+        puerta-, siempre una o dos personas. Se combinó con la viñeta
+        editorial (el otro pedido del mismo día, subido directo al repo):
+        el estilo cambió de forma, pero esta regla no se negoció."""
         escena = ilustraciones._escena(self.frase, self.tema)
         self.assertIn("people", escena.lower())
         self.assertIn("people", ilustraciones.ESTILO.lower())
-        self.assertIn("never a plain object or symbol without a person",
-                      escena.lower().replace("\n", " "))
+        self.assertIn("never a plain object", escena.lower().replace("\n", " "))
+        self.assertIn("never a plain object", ilustraciones.ESTILO.lower().replace("\n", " "))
 
 
 class TestElLibro(unittest.TestCase):
@@ -1809,7 +1815,8 @@ class TestLaPrueba(unittest.TestCase):
         # una corrida anterior al primer turno del día, porque ahí no hay nada
         # atrasado que recuperar.
         mod = _turno()
-        with mock.patch.object(facebook, "publicar", side_effect=AssertionError("publicó")), \
+        with mock.patch.object(parrilla, "horas_del_dia", return_value=[8, 10]), \
+                mock.patch.object(facebook, "publicar", side_effect=AssertionError("publicó")), \
                 mock.patch("builtins.print"):
             self.assertEqual(mod.main(["--ahora", "2026-10-23T07"]), 0)
 
@@ -1883,19 +1890,28 @@ class TestLaPrueba(unittest.TestCase):
         self.assertFalse(mod.ya_salio_en_esta_hora(ya, datetime(2026, 10, 23, 10)))
         self.assertFalse(mod.ya_salio_en_esta_hora(ya, datetime(2026, 10, 24, 8)))
 
-    def test_ocho_horas_y_ninguna_pegada(self):
+    def test_ocho_turnos_de_frases_y_ocho_de_historias(self):
         p = config.cargar()
-        self.assertEqual(len(p.horas), 8)
-        self.assertEqual(sorted(p.horas), p.horas)
-        for a, b in zip(p.horas, p.horas[1:]):
-            self.assertGreaterEqual(b - a, 2, (a, b))
+        hoy = date(2026, 11, 30)
+        self.assertEqual(parrilla.horas_del_dia(p, hoy, hoy), list(range(0, 24, 3)))
+        self.assertEqual(p.historias_horas, list(range(0, 24, 3)))
+        self.assertEqual([h for h in p.horas if p.instagram_en(h)], [12])
 
 
 class TestLaRampa(unittest.TestCase):
     """4 posts 3 días, 5 posts 4 días, 6 posts 5 días, y 8 de ahí en adelante."""
 
     def setUp(self):
-        self.p = config.cargar()
+        self.p = dataclasses.replace(
+            config.cargar(),
+            horas=list(range(8, 23, 2)),
+            arranque=[
+                {"dias": 3, "posts": 4},
+                {"dias": 4, "posts": 5},
+                {"dias": 5, "posts": 6},
+            ],
+            posts_por_dia=8,
+        )
         self.desde = date(2026, 10, 24)
 
     def _dia(self, n):

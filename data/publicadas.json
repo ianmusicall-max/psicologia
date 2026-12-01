@@ -1159,5 +1159,77 @@
     "fondo": "#F3EFE6",
     "instagram": "",
     "cuando": "2026-11-28T18:49:11"
+  },
+  "pen-04": {
+    "dia": "2026-11-28",
+    "post_id": "105045932147427_1149864327787518",
+    "pagina": "JOSDELCARPIO",
+    "hora": 20,
+    "tema": "pensamientos",
+    "eje": "apoyo",
+    "estilo": "ficha",
+    "fondo": "#F3EFE6",
+    "instagram": "",
+    "cuando": "2026-11-28T20:59:25"
+  },
+  "des-04": {
+    "dia": "2026-11-29",
+    "post_id": "105045932147427_1150640444376573",
+    "pagina": "JOSDELCARPIO",
+    "hora": 12,
+    "tema": "descanso",
+    "eje": "apoyo",
+    "estilo": "marcador",
+    "fondo": "#F3EFE6",
+    "instagram": "17964074439291559",
+    "cuando": "2026-11-29T13:45:05"
+  },
+  "sen-04": {
+    "dia": "2026-11-29",
+    "post_id": "105045932147427_1150867424353875",
+    "pagina": "JOSDELCARPIO",
+    "hora": 18,
+    "tema": "sentido",
+    "eje": "apoyo",
+    "estilo": "ficha",
+    "fondo": "#F3EFE6",
+    "instagram": "",
+    "cuando": "2026-11-29T19:54:08"
+  },
+  "ami-04": {
+    "dia": "2026-11-30",
+    "post_id": "105045932147427_1151223870984897",
+    "pagina": "JOSDELCARPIO",
+    "hora": 3,
+    "tema": "amistad",
+    "eje": "nucleo",
+    "estilo": "marcador",
+    "fondo": "#F3EFE6",
+    "instagram": "",
+    "cuando": "2026-11-30T04:45:31"
+  },
+  "cul-04": {
+    "dia": "2026-11-30",
+    "post_id": "105045932147427_1151831084257509",
+    "pagina": "JOSDELCARPIO",
+    "hora": 15,
+    "tema": "culpa",
+    "eje": "nucleo",
+    "estilo": "marcador",
+    "fondo": "#F3EFE6",
+    "instagram": "",
+    "cuando": "2026-11-30T17:57:14"
+  },
+  "int-04": {
+    "dia": "2026-12-01",
+    "post_id": "105045932147427_1152363260870958",
+    "pagina": "JOSDELCARPIO",
+    "hora": 6,
+    "tema": "intimidad",
+    "eje": "nucleo",
+    "estilo": "marco",
+    "fondo": "#F3EFE6",
+    "instagram": "",
+    "cuando": "2026-12-01T06:42:59"
   }
 }

@@ -3,6 +3,7 @@
   lugar: "Valparaíso, Chile"
   texto: "En Valparaíso, hay ascensores que suben a los cerros sobre rieles."
   destacar: [sobre rieles]
+  pregunta: "¿Qué transporte de su ciudad recuerda con más cariño?"
   detalle: "En una ciudad de calles empinadas, estos funiculares conectaron la parte baja con los barrios de los cerros. La foto muestra el ascensor Artillería en 2007."
   fuente: https://chile.travel/blog/magicos-ascensores-de-valparaiso-tesoros-patrimoniales-2/
   foto: ../assets/curiosidades/valparaiso.jpg
@@ -14,6 +15,7 @@
   lugar: "Noruega"
   texto: "En Noruega, el derecho a recorrer la naturaleza está protegido por ley."
   destacar: [protegido por ley]
+  pregunta: "¿Qué lugar cerca de su casa elegiría para caminar?"
   detalle: "El allemannsretten permite caminar por terrenos abiertos, aunque tengan dueño. También permite acampar bajo ciertas condiciones. Por regla general, la carpa debe quedar al menos a 150 metros de una casa o cabaña habitada. La foto muestra Reine, en las islas Lofoten."
   fuente: https://www.environmentagency.no/areas-of-activity/right-to-roam/camping/
   foto: ../assets/curiosidades/noruega.jpg
@@ -25,6 +27,7 @@
   lugar: "Lago Titicaca, Perú"
   texto: "En el Titicaca hay familias que viven en islas flotantes hechas de totora."
   destacar: [islas flotantes]
+  pregunta: "¿Qué objeto hecho a mano recuerda de su infancia?"
   detalle: "Las familias uro-aimaras usan esta planta acuática para construir las islas y también para hacer viviendas y embarcaciones."
   fuente: https://www.peru.travel/attractions/uros-islands
   foto: ../assets/curiosidades/uros.jpg
@@ -36,6 +39,7 @@
   lugar: "Djenné, Malí"
   texto: "En Djenné, renovar el barro de la Gran Mezquita es una tradición anual."
   destacar: [tradición anual]
+  pregunta: "¿Qué tradición reúne a los vecinos donde usted vive?"
   detalle: "La comunidad se reúne para renovar la capa de barro que protege los muros de esta mezquita de tierra. El trabajo forma parte del calendario de celebraciones de la ciudad."
   fuente: https://whc.unesco.org/en/urban-heritage-atlas/djenne/
   foto: ../assets/curiosidades/djenne.jpg
@@ -47,6 +51,7 @@
   lugar: "Shirakawa-gō, Japón"
   texto: "Bajo los techos de paja de Shirakawa-gō se criaban gusanos de seda."
   destacar: [gusanos de seda]
+  pregunta: "¿Qué oficio solía hacerse en casa donde usted creció?"
   detalle: "Las casas tradicionales de estilo gasshō tienen techos muy inclinados. En aldeas como Ōgimachi, la cría de gusanos de seda y el cultivo de moreras formaron parte de la economía local."
   fuente: https://whc.unesco.org/en/list/734/
   foto: ../assets/curiosidades/shirakawa.jpg
@@ -58,6 +63,7 @@
   lugar: "Venecia, Italia"
   texto: "Venecia tiene una calle de agua por la que van barcos de pasajeros y hasta taxis."
   destacar: [calle de agua]
+  pregunta: "¿Qué ciudad recuerda por una forma particular de recorrerla?"
   detalle: "Por el Gran Canal pasan barcos del transporte público, taxis acuáticos, góndolas y embarcaciones de carga. La foto de archivo muestra el puente de Rialto y las góndolas hacia 1890."
   fuente: https://www.veneziaunica.it/sites/default/files/redazione-turismo/itinerari/documenti/Giardini%20sul%20Canal%20Grande.pdf
   foto: ../assets/curiosidades/venecia.jpg

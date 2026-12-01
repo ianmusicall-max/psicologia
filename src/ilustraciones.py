@@ -33,18 +33,17 @@ MODELO = "gpt-image-2"
 # del flyer -eso lo sigue siendo la frase-. A tamaño chico la diferencia con
 # "high" no se nota y "high" cuesta entre 4 y 15 veces más por imagen.
 CALIDAD = "medium"
-TAMANO = "1024x1024"
+TAMANO = "1536x1024"
 
-# El estilo es UNA frase fija y no algo que cada llamada arme distinto: si el
-# encargo cambiara de una frase a otra, 243 ilustraciones no se leerían como
-# la misma página. Lo único que cambia por frase es la ESCENA.
+# La escena cambia con la frase. La paleta y la composición se mantienen
+# para que las ilustraciones de Josdelcarpio formen una serie.
 #
-# SIEMPRE personas, nunca un objeto solo (una puerta, una planta): lo pidió el
-# usuario el 2026-11-30, con la misma foto de referencia del principio (una
-# pareja sentada, estilo flat) para aclarar que ese es el tipo de dibujo que
-# quiere, no un ícono simbólico. `fam-04.png`, la primera que salió (una
-# puerta con huellas), es de antes de este pedido y quedó así: la frase ya se
-# publicó y el banco no repite ninguna, así que no hace falta rehacerla.
+# SIEMPRE una o dos personas, nunca un objeto solo (un banco vacío, una
+# puerta): lo pidió el usuario el 2026-11-30, con la misma foto de
+# referencia del principio (una pareja sentada) para aclarar que ese es el
+# tipo de escena que quiere. `fam-04.png`, la primera que salió (antes de
+# este pedido, una puerta con huellas), queda así: la frase ya se publicó y
+# el banco no repite ninguna.
 #
 # `gpt-image-2` no tiene `background: "transparent"` -eso era de `gpt-image-1`,
 # retirado el 2026-10-23, y pedirlo hace que la API conteste 400-: se verificó
@@ -52,20 +51,19 @@ TAMANO = "1024x1024"
 # frase pero sin el dibujo por este motivo. En su lugar se pide un fondo BLANCO
 # PURO y se recorta a transparencia después, en `_recortar_blanco`.
 ESTILO = (
-    "Minimalist flat vector illustration, in the style of a modern editorial "
-    "icon, ALWAYS depicting one or two simple flat-style human figures "
-    "(people) in an everyday pose or moment -never an object alone, never a "
-    "symbol or icon with no person in it-. Simple rounded shapes, clean "
-    "lines, generous negative space, no outlines around the shapes, no "
-    "gradients, no shading, no faces with detailed features (simple flat "
-    "silhouettes or very minimal faces), no text, no letters, no words, no "
-    "logos, no watermark. A small warm and muted color palette (dusty "
-    "terracotta, warm cream, soft navy ink, warm gray), the same family of "
-    "colors across every illustration of this set. Centered composition, the "
-    "figures small and simple enough to read at thumbnail size. On a solid, "
-    "perfectly flat pure white (#FFFFFF) background: no scene, no floor, no "
-    "shadow, no gradient and nothing else behind the subject, so the white "
-    "can be removed afterward."
+    "A warm hand-painted editorial vignette, with softly layered shapes, "
+    "subtle print texture, and expressive natural gestures. ALWAYS centered "
+    "on one or two simple human figures (people), whose pose, gesture or "
+    "distance from each other carries the feeling -never a plain object, "
+    "place or symbol with no person in it, such as an empty bench or a door "
+    "on its own-. Muted olive, terracotta, ochre, warm brown and oatmeal. "
+    "Wide composition with the whole vignette centered, clean margins, and "
+    "a few grounded details such as a bench or leaves where appropriate, "
+    "always alongside the people, never instead of them. The subject should "
+    "read at phone size. Keep all artwork inside the frame. No typography, "
+    "letters, logos, panels, or full-bleed landscape. On a pure white "
+    "(#FFFFFF) background with no paper texture outside the vignette, "
+    "so the white can be removed before placement on an existing flyer."
 )
 
 # Por debajo de BLANCO_FONDO (en el canal más bajo de r,g,b) es el dibujo;
@@ -104,7 +102,7 @@ class IlustracionError(RuntimeError):
 
 
 def _archivo(frase_id: str, cache: Optional[Path] = None) -> Path:
-    return Path(cache or CACHE) / ("%s.png" % frase_id)
+    return Path(cache or CACHE) / f"{frase_id}-vineta.png"
 
 
 def guardada(frase_id: str, cache: Optional[Path] = None) -> Optional[Path]:
@@ -124,23 +122,24 @@ def _escena(frase: Frase, tema: Tema) -> str:
     """Lo único que cambia entre una ilustración y otra: de qué habla ESTA
     frase, no cómo se dibuja -eso es `ESTILO`, y es el mismo para las 243-.
 
-    Se arma del título del capítulo y de las palabras destacadas de la frase
-    y no del texto entero: el texto es un aforismo, no una descripción de
-    escena, y pedirle al modelo que "ilustre" la frase tal cual suele volver
-    con un cartel -que lleva texto, y el estilo lo prohíbe-.
+    La frase, el capítulo y las palabras destacadas orientan la escena.
 
-    SIEMPRE personas, nunca un objeto solo: es lo que pidió el usuario el
-    2026-11-30, con la misma referencia del principio (una pareja sentada).
+    SIEMPRE personas, nunca un objeto solo: lo pidió el usuario el
+    2026-11-30, con la misma referencia del principio (una pareja sentada),
+    así que a diferencia de una versión anterior de este párrafo -que dejaba
+    "usar un objeto significativo cuando quede mejor"- esa puerta ya no es
+    una opción.
     """
-    pistas = ", ".join(frase.destacar) if frase.destacar else tema.titulo
-    return ("A simple scene about \"%s\" (chapter: %s), with one or two "
-            "simple flat-illustrated people whose pose, gesture or distance "
-            "from each other captures the feeling -for example sitting "
-            "together, standing back to back, one reaching toward the "
-            "other, someone alone looking out, two people walking apart or "
-            "together- always people, metaphorically, never a plain object "
-            "or symbol without a person in it and without literally drawing "
-            "words. %s" % (pistas, tema.titulo, ESTILO))
+    pistas = ", ".join(frase.destacar) or tema.titulo
+    return (
+        "Illustrate the idea of this quote through an original human scene: "
+        f"{frase.texto!r}. Chapter: {tema.titulo!r}. Emphasis: {pistas!r}. "
+        "A couple may fit a relationship quote; otherwise use one person, "
+        "or friends, whatever best fits the subject -but always one or two "
+        "people, never a plain object or symbol on its own. Use distinct "
+        "poses and settings for different quotes. Never draw the quote itself. "
+        + ESTILO
+    )
 
 
 def _pedir(clave: str, cuerpo: dict) -> bytes:

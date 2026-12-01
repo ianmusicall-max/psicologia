@@ -61,6 +61,8 @@ class Pagina:
     # APAGADO por defecto -como `instagram`- así una página nueva no empieza a
     # gastar en OpenAI sin que nadie lo haya pedido para ella.
     ilustraciones: bool = False
+    historias_horas: Optional[List[int]] = None
+    preguntas: Dict[str, str] = field(default_factory=dict)
 
     @property
     def archivo_de_curiosidades(self) -> Optional[Path]:
@@ -100,6 +102,7 @@ class Pagina:
 def cargar(ruta: Path = CONFIG) -> Pagina:
     datos = yaml.safe_load(ruta.read_text(encoding="utf-8"))["pagina"]
     fb = datos.get("facebook") or {}
+    historias_horas = datos.get("historias_horas")
     return Pagina(
         nombre=datos["nombre"],
         firma=datos.get("firma") or "",
@@ -120,4 +123,6 @@ def cargar(ruta: Path = CONFIG) -> Pagina:
         fondos=[str(c) for c in (datos.get("fondos") or [])],
         curiosidades=str(datos.get("curiosidades") or ""),
         ilustraciones=bool(datos.get("ilustraciones", False)),
+        historias_horas=None if historias_horas is None else [int(h) for h in historias_horas],
+        preguntas=dict(datos.get("preguntas") or {}),
     )

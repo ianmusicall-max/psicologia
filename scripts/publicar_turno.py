@@ -226,8 +226,9 @@ def main(argv=None) -> int:
     #
     # No se mira si salio: `del_flyer` no levanta error nunca. Lo que ya se
     # publico esta publicado, y la historia es el extra.
-    from src import historias  # noqa: E402
-    historias.del_flyer(pagina, ruta)
+    if pagina.historias_horas is None or hora in pagina.historias_horas:
+        from src import historias  # noqa: E402
+        historias.del_flyer(pagina, ruta)
 
     frases.anotar_publicada(contenido_id, ahora.date(), salida["post_id"], pagina.nombre,
                             ruta=pagina.archivo_de_publicadas, extra={

@@ -57,12 +57,14 @@ ESPACIADO = 3          # entre letras del encabezado
 # restarle a la zona del texto para que ese hueco alcance para el dibujo más
 # su aire -se calcula del hueco que ya había y no se escribe a mano, para que
 # el día que `ILUS_LADO` cambie no haya que ir a buscar este número también.
-# 150 al principio; 280 el 2026-11-29 ("la imagen está muy pequeña"); el
-# doble de eso, 560, el 2026-11-30 ("las imágenes deben ser el doble de
-# grandes"). A 560 la zona del texto queda en 402 px -menos de la mitad de
-# los 870 originales- y aun así se probó contra las 243 frases en los cuatro
-# estilos: ninguna se queda sin entrar.
-ILUS_LADO = 560
+# 150 al principio; subido a 280 el 2026-11-29 a pedido del usuario, viendo
+# el primer flyer real ("la imagen está muy pequeña"). Se probó contra las
+# 243 frases en los cuatro estilos antes de subirlo: ninguna se queda sin
+# entrar ni con este tamaño. `ILUS_ANCHO` (460) es el ancho máximo de la
+# viñeta -más ancha que alta, por eso `_pegar_ilustracion` usa `ImageOps.contain`
+# en vez de un cuadrado fijo-.
+ILUS_LADO = 280
+ILUS_ANCHO = 460
 ILUS_AIRE = 20
 RECORTE_ILUS = (ILUS_LADO + 2 * ILUS_AIRE) - (PIE_Y - (ZONA_Y + ZONA_ALTO))
 ILUS_Y = PIE_Y - ILUS_AIRE - ILUS_LADO // 2
@@ -107,17 +109,17 @@ MAN_FUENTE = "Kalam-Regular.ttf"
 # de la fuente. Un pelo de más en cada letra es lo que lo separa de "una
 # tipografía que imita letra". Subirlo convierte el lapicero en plumón: ahí
 # está la diferencia con `Kalam-Bold`, que se descartó por eso.
-MAN_TRAZO = 0.0
+MAN_TRAZO = 0.008
 # Cuánto se mueve cada palabra respecto del renglón, en partes del cuerpo.
 MAN_PULSO = 0.016
-# La columna es ANGOSTA a propósito: con el margen de los otros estilos la
+# La columna manuscrita es angosta: con el margen de los otros estilos la
 # frase sale en dos renglones largos y deja de parecer escrita a mano.
-MAN_MARGEN = 180
+MAN_MARGEN = 156
 MAN_ZONA_Y, MAN_ZONA_ALTO = 300, 760
 MAN_INTERLINEA = 1.30
 MAN_MAXIMO, MAN_MINIMO = 104, 40
 MAN_FIRMA, MAN_FIRMA_Y = 34, H - 120
-FOTO_MARGEN, FOTO_ALTO = 24, 780
+FOTO_MARGEN, FOTO_ALTO = 36, 720
 MAN_RAYA_PUNTOS = 9             # en cuántos tramos se quiebra el subrayado
 # El papel envejecido (2026-11-05, pedido con una foto de referencia). Lo
 # que tiene la referencia es GRANO -la fibra del papel, claro y oscuro al
@@ -493,7 +495,7 @@ def _estilo_manuscrito(draw, frase, tema, pagina, e, c, *, foto=False, ilustraci
       ser de la página.
     - **La palabra destacada no cambia de color: va subrayada.** Un plumón
       tiene un color solo. Por eso este estilo no usa `acento`.
-    - **La columna es angosta** (`MAN_MARGEN`, 180 contra 96). Es lo que
+    - **La columna es angosta**. Es lo que
       parte la frase en renglones cortos; con el margen de los otros estilos
       salen dos renglones largos y el efecto se pierde.
 
@@ -516,7 +518,7 @@ def _estilo_manuscrito(draw, frase, tema, pagina, e, c, *, foto=False, ilustraci
         zona_alto = MAN_FIRMA_Y - 50 - zona_y
     else:
         zona_y, zona_alto = MAN_ZONA_Y, MAN_ZONA_ALTO
-    maximo = 76 if foto else MAN_MAXIMO
+    maximo = 82 if foto else MAN_MAXIMO
     ancho = (W - 2 * margen) * e
     for tam in range(maximo, MAN_MINIMO - 1, -2):
         f = _fuente(MAN_FUENTE, tam * e)
@@ -578,8 +580,9 @@ def _pegar_ilustracion(img: Image.Image, ruta: Path, e: int, cx: int, cy: int) -
     """
     lado = ILUS_LADO * e
     with Image.open(ruta) as original:
-        ilus = original.convert("RGBA").resize((lado, lado), Image.Resampling.LANCZOS)
-    img.paste(ilus, (cx * e - lado // 2, cy * e - lado // 2), ilus)
+        ilus = ImageOps.contain(original.convert("RGBA"), (ILUS_ANCHO * e, lado),
+                                Image.Resampling.LANCZOS)
+    img.paste(ilus, (cx * e - ilus.width // 2, cy * e - ilus.height // 2), ilus)
 
 
 def _rotar(lista: List, dia, hora: int, horas: Optional[List[int]] = None):

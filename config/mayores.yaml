@@ -34,11 +34,7 @@ pagina:
   # por ejemplo), y es el valor de reserva de `diseno.fondo_de` si esta
   # lista alguna vez quedara vacía.
   #
-  # Son DOCE y no uno: con `horas` en cinco lugares por día, `diseno.fondo_de`
-  # -la misma cuenta que ya usa `estilo_del_turno`, que sale de la fecha y la
-  # hora- le toca un papel distinto a cada uno de los cinco posts del día, y
-  # como 5 < 12 ningún día repite ninguno. La tinta queda fija -azul, la de
-  # `paleta` de arriba-: lo que varía es solo el papel.
+  # Los tonos se alternan según el día y el turno.
   fondos:
     - "#F9F6EA"   # crema, el original
     - "#FCFCF8"   # hueso
@@ -69,32 +65,38 @@ pagina:
   instagram: false
   instagram_horas: []
 
-  # Horas de Lima, más temprano que la otra página: esta audiencia está
-  # despierta antes y se acuesta antes.
-  #
-  # CINCO por día, cada CUATRO horas, pedido el 2026-11-03 y en reemplazo de
-  # la parrilla anterior (siete horas, 3 posts los primeros tres días y 6
-  # después). Son cinco lugares repartidos parejo entre las 7 y las 23: el
-  # último cae tarde para esta audiencia -se le avisó al usuario-, pero es
-  # lo que pide la cuenta exacta de "cada cuatro horas" con cinco posts.
-  horas: [7, 11, 15, 19, 23]
-
-  # Sin rampa: la página ya estaba en marcha (el primer flyer salió el
-  # 2026-11-03 a las 07h), así que no hace falta empezar despacio. Con
-  # `horas` de cinco lugares y `posts_por_dia` en 5, `horas_del_dia` siempre
-  # devuelve las cinco -ver `parrilla.horas_del_dia`: cuando `cuantos` llega
-  # o supera el total de horas, las da todas-, así que un `arranque` vacío
-  # no deja ningún día a medias.
+  # Quince fotos al día, entre las 07:00 y las 23:00 en Lima.
+  horas: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23]
   arranque: []
-  posts_por_dia: 5
+  posts_por_dia: 15
+  historias_horas: [7, 11, 15, 19, 23]
 
-  # EL LÍMITE SIGUE SIENDO EL BANCO Y NO LA PARRILLA. `frases.siguiente` no
-  # repite ninguna frase: cuando se acaban, el turno no publica y devuelve
-  # error, y el flujo de GitHub se pone en rojo, que es el aviso. A 5 por
-  # día hacen falta 150 frases para cubrir 30 días sin repetir ninguna, y
-  # el banco de hoy (2026-11-03) tiene exactamente esas 150, en 25
-  # capítulos. `scripts/revisar_banco.py` dice qué día se agota si el
-  # ritmo cambia.
+  # Cada tema abre la conversación con una pregunta concreta.
+  preguntas:
+    madurez: "¿Qué aprendió con los años que le habría gustado saber antes?"
+    proposito: "¿Qué actividad le da ganas de empezar el día?"
+    edad: "¿Qué idea sobre la edad cambió con su propia experiencia?"
+    cercania: "¿Qué gesto pequeño le hace sentir cerca de alguien?"
+    cuerpo: "¿Qué movimiento disfruta hacer a su propio ritmo?"
+    memoria: "¿Qué canción le trae enseguida un recuerdo?"
+    dinero: "¿Qué costumbre le ha ayudado a organizar sus gastos?"
+    nietos: "¿Qué ha aprendido de sus nietos o de alguien más joven?"
+    tecnologia: "¿Qué uso del celular le resulta más práctico?"
+    amistad: "¿Qué gesto valora en una amistad de muchos años?"
+    pareja: "¿Qué gesto cotidiano aprecia cuando comparte la vida con alguien?"
+    humor: "¿Qué chiste o recuerdo todavía le hace reír?"
+    gratitud: "¿Qué detalle de hoy le alegró el día?"
+    perdon: "¿Qué palabras le ayudan a reconocer una equivocación?"
+    reinvencion: "¿Qué le gustaría aprender ahora que antes no tuvo tiempo?"
+    legado: "¿Qué oficio, receta o costumbre le gustaría enseñar?"
+    ayuda: "¿Qué gesto de ayuda ha agradecido especialmente?"
+    curiosidad: "¿Qué descubrió hace poco que le dio ganas de saber más?"
+    optimismo: "¿Qué cosa sencilla espera con gusto esta semana?"
+    identidad: "¿Qué actividad le hace sentir plenamente usted?"
+    saborear: "¿Qué aroma o sabor disfruta sin prisa?"
+    voz: "¿En qué momento le ha servido dar su opinión?"
+    rutina: "¿Qué pequeño ritual prefiere conservar en su día?"
+    hijos: "¿Qué plan sencillo disfruta hacer con sus hijos adultos?"
 
   # Tres los pone el tema y dos la página, como en la otra.
   hashtags_fijos: [bienestar, adultomayor]

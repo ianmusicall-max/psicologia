@@ -21,9 +21,11 @@ class Curiosidad:
     foto_fuente: str
     licencia: str
     destacar: list[str] = field(default_factory=list)
+    pregunta: str = ""
 
     def caption(self) -> str:
-        return f"{self.lugar}\n\n{self.texto}\n\n{self.detalle}"
+        credito = f"Foto recortada de {self.credito} · {self.licencia} · {self.foto_fuente}"
+        return "\n\n".join(p for p in (self.pregunta, self.lugar, self.detalle, credito) if p)
 
 
 def leer(ruta: Path) -> list[Curiosidad]:
