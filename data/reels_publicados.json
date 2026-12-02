@@ -477,5 +477,18 @@
   },
   "publicado": true,
   "cuando": "2026-12-01T05:43:34"
+ },
+ "2026-12-02": {
+  "video": "sol-04.mp4",
+  "titulo": "La soledad te hace ver amenaza donde hay distracción. Ese es su truco.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/2257296584827306",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/18146192038611111",
+   "youtube": "https://youtube.com/shorts/oX7mAPwM394",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-02T11:28:40"
  }
 }
