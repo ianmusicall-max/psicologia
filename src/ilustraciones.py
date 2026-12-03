@@ -49,21 +49,35 @@ TAMANO = "1536x1024"
 # retirado el 2026-10-23, y pedirlo hace que la API conteste 400-: se verificó
 # en el servidor, con el turno real de las 16h del 2026-11-28, que publicó la
 # frase pero sin el dibujo por este motivo. En su lugar se pide un fondo BLANCO
-# PURO y se recorta a transparencia después, en `_recortar_blanco`.
+# PURO y se recorta a transparencia después, en `_recortar_blanco`: SOLO lo
+# blanco se vuelve transparente, así que cualquier otra cosa que el modelo
+# pinte alrededor de la gente -un halo, un color de fondo, una mancha
+# ambiental- queda pegada para siempre y nunca se puede sacar.
+#
+# Por eso la versión anterior (2026-11-30, "a few grounded details such as a
+# bench or leaves where appropriate") se sacó el 2026-12-03: la referencia
+# del usuario (la pareja sentada) no tiene NADA detrás, ni un color ni una
+# forma, solo la gente flotando en el papel del flyer. Pedir "detalles
+# ambientados" terminaba pintando un halo oliva/ocre detrás de la escena -se
+# vio en el flyer real de per-04, publicado el 2026-12-02- que `_recortar_blanco`
+# no podía quitar por no ser blanco, y quedaba una mancha de color en vez del
+# papel de la página.
 ESTILO = (
-    "A warm hand-painted editorial vignette, with softly layered shapes, "
-    "subtle print texture, and expressive natural gestures. ALWAYS centered "
-    "on one or two simple human figures (people), whose pose, gesture or "
-    "distance from each other carries the feeling -never a plain object, "
-    "place or symbol with no person in it, such as an empty bench or a door "
-    "on its own-. Muted olive, terracotta, ochre, warm brown and oatmeal. "
-    "Wide composition with the whole vignette centered, clean margins, and "
-    "a few grounded details such as a bench or leaves where appropriate, "
-    "always alongside the people, never instead of them. The subject should "
-    "read at phone size. Keep all artwork inside the frame. No typography, "
-    "letters, logos, panels, or full-bleed landscape. On a pure white "
-    "(#FFFFFF) background with no paper texture outside the vignette, "
-    "so the white can be removed before placement on an existing flyer."
+    "A warm hand-painted editorial illustration of ONLY one or two simple "
+    "human figures (people), with softly layered shapes, subtle print "
+    "texture, and expressive natural gestures, in muted olive, terracotta, "
+    "ochre, warm brown and oatmeal tones -never a plain object, place or "
+    "symbol with no person in it, such as an empty bench or a door on its "
+    "own-. The figures are isolated: nothing else is painted around or "
+    "behind them -no background wash, no color halo, no vignette shape, no "
+    "scenery, no ground, no floor line, no shadow cast outside the figures "
+    "themselves-. Every part of the canvas that is not the figures "
+    "themselves is plain, flat, pure white (#FFFFFF), so after the white is "
+    "removed the people are left floating on their own, like a sticker, "
+    "with nothing but empty space around them. Wide composition, the "
+    "figures small and centered with generous white margins on every side. "
+    "The subject should read at phone size. Keep all artwork inside the "
+    "frame. No typography, letters, logos or panels."
 )
 
 # Por debajo de BLANCO_FONDO (en el canal más bajo de r,g,b) es el dibujo;

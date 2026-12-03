@@ -939,6 +939,20 @@ class TestLasIlustracionesDeIA(unittest.TestCase):
         self.assertIn("never a plain object", escena.lower().replace("\n", " "))
         self.assertIn("never a plain object", ilustraciones.ESTILO.lower().replace("\n", " "))
 
+    def test_no_pide_ningun_color_de_fondo_detras_de_la_gente(self):
+        """La referencia del usuario (la pareja sentada) no tiene nada detrás:
+        ni un color, ni una forma, solo la gente flotando en el papel del
+        flyer. Una versión anterior pedía "detalles ambientados" (un banco,
+        hojas) y terminaba pintando un halo oliva/ocre que `_recortar_blanco`
+        no podía sacar por no ser blanco -se vio en el flyer real de per-04,
+        publicado el 2026-12-02-. Esta prueba fija que ESTILO vuelva a pedir
+        TODO blanco salvo las figuras, para que ese halo no vuelva."""
+        estilo = ilustraciones.ESTILO.lower().replace("\n", " ")
+        self.assertIn("no background wash", estilo)
+        self.assertIn("pure white", estilo)
+        # El halo que se sacó: ya no se le pide "detalles ambientados".
+        self.assertNotIn("grounded detail", estilo)
+
 
 class TestElLibro(unittest.TestCase):
 
