@@ -57,14 +57,14 @@ ESPACIADO = 3          # entre letras del encabezado
 # restarle a la zona del texto para que ese hueco alcance para el dibujo más
 # su aire -se calcula del hueco que ya había y no se escribe a mano, para que
 # el día que `ILUS_LADO` cambie no haya que ir a buscar este número también.
-# 150 al principio; subido a 280 el 2026-11-29 a pedido del usuario, viendo
-# el primer flyer real ("la imagen está muy pequeña"). Se probó contra las
-# 243 frases en los cuatro estilos antes de subirlo: ninguna se queda sin
-# entrar ni con este tamaño. `ILUS_ANCHO` (460) es el ancho máximo de la
-# viñeta -más ancha que alta, por eso `_pegar_ilustracion` usa `ImageOps.contain`
-# en vez de un cuadrado fijo-.
-ILUS_LADO = 280
-ILUS_ANCHO = 460
+# 150 al principio; 280 el 2026-11-29 ("la imagen está muy pequeña"); 480 el
+# 2026-12-03 ("¿puedes hacer la imagen más grande?", eligiendo entre dos
+# muestras). `ILUS_ANCHO` es el ancho máximo de la viñeta -más ancha que
+# alta, por eso `_pegar_ilustracion` usa `ImageOps.contain` en vez de un
+# cuadrado fijo-. Cada tamaño se probó contra las 243 frases en los cuatro
+# estilos antes de subirlo: ninguna se queda sin entrar.
+ILUS_LADO = 480
+ILUS_ANCHO = 780
 ILUS_AIRE = 20
 RECORTE_ILUS = (ILUS_LADO + 2 * ILUS_AIRE) - (PIE_Y - (ZONA_Y + ZONA_ALTO))
 ILUS_Y = PIE_Y - ILUS_AIRE - ILUS_LADO // 2
