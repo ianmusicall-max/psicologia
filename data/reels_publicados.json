@@ -490,5 +490,18 @@
   },
   "publicado": true,
   "cuando": "2026-12-02T11:28:40"
+ },
+ "2026-12-03": {
+  "video": "con-04.mp4",
+  "titulo": "Perdonaste, no te acordás menos. Las dos cosas pueden convivir un tiempo.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/1510581480967906",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/17981148066172285",
+   "youtube": "https://youtube.com/shorts/MS0KjHJyvDU",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-03T15:24:05"
  }
 }
