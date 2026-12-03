@@ -176,7 +176,8 @@ def main(argv=None) -> int:
     fondo = diseno.fondo_de(pagina, ahora.date(), hora, horas_hoy)
     dato = None
     banco_curiosidades = pagina.archivo_de_curiosidades
-    if banco_curiosidades and curiosidades.toca_curiosidad(ya):
+    if (banco_curiosidades
+            and curiosidades.tipo_del_turno(ahora.date(), hora, horas_hoy) == curiosidades.TIPO):
         dato = curiosidades.siguiente(curiosidades.leer(banco_curiosidades), ya)
         if dato is None:
             print("Se agotaron las curiosidades. Sale una frase hasta que se amplíe el banco.")

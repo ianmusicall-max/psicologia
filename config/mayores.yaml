@@ -65,10 +65,15 @@ pagina:
   instagram: false
   instagram_horas: []
 
-  # Quince fotos al día, entre las 07:00 y las 23:00 en Lima.
-  horas: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23]
+  # Nueve por día, entre las 07:00 y las 23:00 en Lima, cada dos horas. Bajado
+  # de quince el 2026-12-03 a pedido del usuario, junto con la mezcla: de los
+  # nueve, seis llevan foto (curiosidad) y tres llevan frase -ver
+  # `curiosidades.PATRON_TIPO`-, en vez de la alternancia mitad y mitad que
+  # daban quince turnos. `historias_horas` no cambió: las cinco horas que
+  # tenía ya estaban en esta lista nueva de nueve.
+  horas: [7, 9, 11, 13, 15, 17, 19, 21, 23]
   arranque: []
-  posts_por_dia: 15
+  posts_por_dia: 9
   historias_horas: [7, 11, 15, 19, 23]
 
   # Cada tema abre la conversación con una pregunta concreta.

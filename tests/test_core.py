@@ -26,9 +26,9 @@ from unittest import mock
 
 from PIL import Image, ImageDraw
 
-from src import (bot, config, diseno, entorno, facebook, frases, historias,
-                 ilustraciones, instagram, libro, fondos, medir, parrilla, semana,
-                 telegram, traducir, video)
+from src import (bot, config, curiosidades, diseno, entorno, facebook, frases,
+                 historias, ilustraciones, instagram, libro, fondos, medir, parrilla,
+                 semana, telegram, traducir, video)
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMAS = frases.leer()
@@ -581,7 +581,7 @@ class TestLasDosPaginas(unittest.TestCase):
 class TestLaRotacionDePapeles(unittest.TestCase):
     """Los doce papeles de la página de la tercera edad, pedidos el
     2026-11-03. Rotan como ya rotaban los estilos -misma cuenta, separada a
-    `_rotar`- y por eso comparten sus mismas garantías: la fecha y la hora
+    `diseno.rotar`- y por eso comparten sus mismas garantías: la fecha y la hora
     deciden, no el orden en que se publica, y un día entero no repite."""
 
     FONDOS = ["#F9F6EA", "#FCFCF8", "#EDE0C8", "#E9E8E2", "#E7F0F6", "#FBF3CE",
@@ -644,6 +644,55 @@ class TestLaRotacionDePapeles(unittest.TestCase):
         # envejecido del 2026-11-05.
         r, g, b = img.getpixel((5, 5))
         self.assertLess(abs(r - 0xF9) + abs(g - 0xF6) + abs(b - 0xEA), 60)
+
+
+class TestLaMezclaDeFotoYFrase(unittest.TestCase):
+    """Luis Del Carpio: 6 de los 9 turnos del día llevan foto (curiosidad) y
+    3 llevan frase. Pedido del usuario el 2026-12-03, en reemplazo de la
+    alternancia mitad y mitad de antes (`toca_curiosidad`, que miraba si el
+    último post había sido foto)."""
+
+    HORAS = [7, 9, 11, 13, 15, 17, 19, 21, 23]
+
+    def test_un_dia_entero_da_seis_fotos_y_tres_frases(self):
+        dia = date(2026, 12, 3)
+        tipos = [curiosidades.tipo_del_turno(dia, h, self.HORAS) for h in self.HORAS]
+        self.assertEqual(tipos.count(curiosidades.TIPO), 6)
+        self.assertEqual(tipos.count(curiosidades.FRASE), 3)
+
+    def test_las_frases_no_quedan_todas_juntas(self):
+        # Repartidas parejo: cada tercer turno es frase, no los tres últimos
+        # del día -eso se leería como "se acabaron las fotos", no como una
+        # mezcla.
+        dia = date(2026, 12, 3)
+        tipos = [curiosidades.tipo_del_turno(dia, h, self.HORAS) for h in self.HORAS]
+        lugares = [i for i, t in enumerate(tipos) if t == curiosidades.FRASE]
+        self.assertEqual([b - a for a, b in zip(lugares, lugares[1:])], [3, 3])
+
+    def test_el_mismo_turno_redibujado_da_el_mismo_tipo(self):
+        # Volver a correr el mismo turno no puede cambiarle el tipo: ya se
+        # habría publicado como foto o como frase, y las dos cosas no son
+        # la misma pieza de contenido.
+        dia = date(2026, 12, 3)
+        uno = curiosidades.tipo_del_turno(dia, 15, self.HORAS)
+        self.assertEqual(uno, curiosidades.tipo_del_turno(dia, 15, self.HORAS))
+
+    def test_el_reparto_se_corre_de_un_dia_al_otro(self):
+        # Sin esto, la misma hora sería siempre foto o siempre frase. El
+        # patrón tiene período 3 (dos fotos y una frase), así que no alcanza
+        # con comparar un día contra el siguiente -6 de cada 9 horas son
+        # foto, y un solo paso puede caer de foto a foto-: hacen falta tres
+        # días seguidos para que la misma hora pase por las dos cosas.
+        tipos = [curiosidades.tipo_del_turno(date(2026, 12, 3 + i), 7, self.HORAS)
+                for i in range(3)]
+        self.assertEqual(set(tipos), {curiosidades.TIPO, curiosidades.FRASE})
+
+    def test_usa_la_misma_cuenta_que_los_estilos_y_los_papeles(self):
+        # `diseno.rotar` y no una copia: es la razón por la que se promovió
+        # de `_rotar` a público el 2026-12-03.
+        dia, hora, horas = date(2026, 12, 3), 15, self.HORAS
+        self.assertEqual(curiosidades.tipo_del_turno(dia, hora, horas),
+                         diseno.rotar(list(curiosidades.PATRON_TIPO), dia, hora, horas))
 
 
 class TestElEstiloManuscrito(unittest.TestCase):

@@ -3,10 +3,35 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import List, Optional
 
 import yaml
 
 TIPO = "curiosidad"
+FRASE = "frase"
+
+# La mezcla de foto y frase del día: 6 con foto, 3 con frase. Pedido del
+# usuario el 2026-12-03, en reemplazo de la alternancia mitad y mitad de
+# antes (`toca_curiosidad`, que miraba si el ÚLTIMO post había sido foto).
+# Repartidas parejo y no en bloque -cada tercer turno es frase, no los tres
+# últimos del día- para que no queden siete fotos seguidas.
+#
+# Nueve posiciones porque `posts_por_dia` de Luis Del Carpio es 9: si algún
+# día cambia esa cantidad, este patrón tiene que cambiar con ella, igual que
+# `fondos` tiene que alcanzar para los turnos del día.
+PATRON_TIPO = (TIPO, TIPO, FRASE) * 3
+
+
+def tipo_del_turno(dia, hora: int, horas: Optional[List[int]] = None) -> str:
+    """Si a ESE turno le toca foto o frase.
+
+    Misma cuenta que `diseno.estilo_del_turno` y `diseno.fondo_del_turno`
+    -la fecha y la hora deciden, no el orden en que se publica- y por eso
+    comparte la función con ellas (`diseno.rotar`) en vez de copiarla: una
+    cuenta copiada es una cuenta que un día se desincroniza de la original.
+    """
+    from . import diseno
+    return diseno.rotar(list(PATRON_TIPO), dia, hora, horas)
 
 
 @dataclass
@@ -40,15 +65,6 @@ def leer(ruta: Path) -> list[Curiosidad]:
         ids.add(dato.id)
         banco.append(dato)
     return banco
-
-
-def toca_curiosidad(ya: dict) -> bool:
-    ultima = max(
-        ya.values(),
-        key=lambda d: d.get("cuando") or f"{d.get('dia', '')}T{d.get('hora') or 0:02}",
-        default={},
-    )
-    return ultima.get("tipo") != TIPO
 
 
 def siguiente(banco: list[Curiosidad], ya: dict) -> Curiosidad | None:

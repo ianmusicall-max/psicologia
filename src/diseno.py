@@ -590,14 +590,16 @@ def _pegar_ilustracion(img: Image.Image, ruta: Path, e: int, cx: int, cy: int) -
     img.paste(ilus, (cx * e - ilus.width // 2, cy * e - ilus.height // 2), ilus)
 
 
-def _rotar(lista: List, dia, hora: int, horas: Optional[List[int]] = None):
+def rotar(lista: List, dia, hora: int, horas: Optional[List[int]] = None):
     """El elemento de `lista` que le toca a ESE turno: la fecha y la hora
     deciden, no el orden en que se publican.
 
     Es la cuenta que ya usaba `estilo_del_turno`, separada para que una
-    segunda rotación -los papeles de la página de la tercera edad- la
+    segunda rotación -los papeles de la página de la tercera edad, y desde
+    el 2026-12-03 la mezcla foto/frase de `curiosidades.tipo_del_turno`- la
     comparta sin copiarla. Mismo motivo que siempre: una cuenta copiada es
-    una cuenta que un día se desincroniza de la original.
+    una cuenta que un día se desincroniza de la original. Pública (sin `_`)
+    porque ya la usa otro módulo y no solo este archivo.
     """
     orden = list(horas or [])
     lugar = orden.index(hora) if hora in orden else int(hora)
@@ -621,7 +623,7 @@ def estilo_del_turno(dia, hora: int, horas: Optional[List[int]] = None) -> str:
     ocho, esos cuatro caian en posiciones pares y salian solo DOS estilos
     distintos en todo el dia. Contando sobre las del dia, salen cuatro.
     """
-    return _rotar(list(ROTAN), dia, hora, horas)
+    return rotar(list(ROTAN), dia, hora, horas)
 
 
 def estilo_de(pagina: Pagina, dia, hora: int, horas_del_dia: Optional[List[int]] = None) -> str:
@@ -660,7 +662,7 @@ def fondo_del_turno(fondos: List[str], dia, hora: int,
     papel, y un día entero no repite color -mientras la lista tenga al
     menos tantos colores como turnos tiene el día-.
     """
-    return _rotar(fondos, dia, hora, horas)
+    return rotar(fondos, dia, hora, horas)
 
 
 def fondo_de(pagina: Pagina, dia, hora: int,
