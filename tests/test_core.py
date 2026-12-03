@@ -439,9 +439,15 @@ class TestLosEstilos(unittest.TestCase):
     def test_la_rueda_diaria_no_son_todos_los_que_existen(self):
         """`estilo_del_turno` rotaba sobre `list(ESTILOS)`, así que agregar un
         estilo para OTRA página le habría cambiado los flyers a esta sin que
-        nadie lo pidiera y sin que nada fallara."""
-        self.assertEqual(diseno.ROTAN, ("regla", "marco", "ficha", "marcador"))
+        nadie lo pidiera y sin que nada fallara.
+
+        `ficha` salió de la rueda el 2026-12-03, a pedido del usuario: sigue
+        en `ESTILOS` -se puede seguir mirando con `probar_estilos.py`- pero
+        ya no le toca a ningún turno, igual que `manuscrito`."""
+        self.assertEqual(diseno.ROTAN, ("regla", "marco", "marcador"))
         self.assertNotIn("manuscrito", diseno.ROTAN)
+        self.assertNotIn("ficha", diseno.ROTAN)
+        self.assertIn("ficha", diseno.ESTILOS)
 
     def test_todos_dibujan_el_peor_caso_del_validador(self):
         # 180 caracteres de palabras largas: el máximo que deja pasar el
@@ -1782,7 +1788,14 @@ class TestLaPrueba(unittest.TestCase):
         dia = self._dia()
         del_dia = [diseno.estilo_del_turno(dia, h, self.HORAS) for h in self.HORAS]
         self.assertEqual(len(set(del_dia)), len(diseno.ROTAN))
-        self.assertEqual(del_dia[:4], del_dia[4:])
+        # El período es `len(ROTAN)` y no un 4 fijo: con cuatro estilos (hasta
+        # el 2026-12-03) 8 horas eran dos vueltas exactas y el período
+        # coincidía con la mitad del día. Con tres -`ficha` salió de la
+        # rueda- 8 no es múltiplo de 3, así que lo que sigue valiendo es la
+        # periodicidad en sí, no esa coincidencia.
+        n = len(diseno.ROTAN)
+        for i in range(len(del_dia) - n):
+            self.assertEqual(del_dia[i], del_dia[i + n])
 
     def test_sale_de_la_fecha_y_la_hora_y_no_de_cuantos_se_publicaron(self):
         # Volver a dibujar el mismo post da el mismo estilo -el flyer aprobado
@@ -1798,13 +1811,19 @@ class TestLaPrueba(unittest.TestCase):
         self.assertEqual(len(set(a_las_ocho)), len(diseno.ROTAN))
 
     def test_en_una_semana_cada_estilo_sale_igual_y_en_todas_las_horas(self):
+        # "Igual" ya no puede ser exacto: con cuatro estilos, 56 posts por
+        # semana (8 horas x 7 días) se repartían en 14 parejos; con tres
+        # -desde que `ficha` salió de la rueda el 2026-12-03- 56 no es
+        # múltiplo de 3, así que lo parejo que se puede pedir es que ningún
+        # estilo le saque más de uno de diferencia a otro.
         cuantos, horas_de = {}, {}
         for i in range(7):
             for h in self.HORAS:
                 e = diseno.estilo_del_turno(self._dia(i), h, self.HORAS)
                 cuantos[e] = cuantos.get(e, 0) + 1
                 horas_de.setdefault(e, set()).add(h)
-        self.assertEqual(set(cuantos.values()), {14})
+        self.assertEqual(sum(cuantos.values()), 7 * len(self.HORAS))
+        self.assertLessEqual(max(cuantos.values()) - min(cuantos.values()), 1)
         for e, hs in horas_de.items():
             self.assertEqual(len(hs), len(self.HORAS), e)
 

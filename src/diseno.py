@@ -558,7 +558,12 @@ POR_DEFECTO = "regla"
 # cambiado los flyers a la que rota, sin que nadie lo hubiera pedido y sin que
 # nada fallara. Un estilo nuevo entra en la rueda solo si alguien lo escribe
 # acá.
-ROTAN = ("regla", "marco", "ficha", "marcador")
+#
+# `ficha` salió de la rueda el 2026-12-03 a pedido del usuario. Queda escrito
+# en `ESTILOS` y sigue andando -`scripts/probar_estilos.py` lo sigue
+# dibujando- por si algún día se lo quiere de vuelta; lo único que cambia acá
+# es que ya no le toca a ningún turno.
+ROTAN = ("regla", "marco", "marcador")
 
 # Los que llevan el papel envejecido (manchas, grano y viñeta) en vez del
 # fondo plano. Va acá y no adentro del estilo porque el estilo recibe el
