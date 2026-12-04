@@ -90,3 +90,15 @@ frases:
       bienestar sube; cuando no encuentra a nadie, aparece la sensación de estar
       de más. Por eso conviene buscarle destinatario. No alcanza con tener para
       dar, hace falta alguien que lo reciba.
+
+  - id: pro-07
+    texto: "El voluntariado no solo ayuda a quien lo recibe: a quien lo hace le baja el riesgo de depresión."
+    destacar: [baja el riesgo]
+    principio: "El voluntariado regular en la vejez se asocia a menor sintomatología depresiva y a mayor bienestar, independientemente de otras formas de actividad social."
+    fuente: "Musick, Herzog y House (1999); Luoh y Herzog (2002)."
+    reflexion: >-
+      No es lo mismo ayudar porque un familiar lo necesita que elegir una
+      tarea de voluntariado por cuenta propia. La segunda, medida aparte,
+      aparece asociada a mejor ánimo con el tiempo. No hace falta que sea
+      mucho tiempo por semana: alcanza con que sea una tarea elegida, con un
+      lugar y un horario donde a uno lo esperan.

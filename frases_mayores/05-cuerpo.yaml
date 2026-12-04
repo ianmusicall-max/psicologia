@@ -88,3 +88,15 @@ frases:
       coquetería: por dentro uno sigue siendo el mismo y la foto del documento
       va por otro lado. Esa distancia incomoda al principio y después se
       entiende mejor: el que mira el espejo no envejeció al mismo ritmo.
+
+  - id: cue-07
+    texto: "El miedo a caerse puede hacer moverse menos, y moverse menos aumenta el riesgo real de caerse."
+    destacar: [moverse menos]
+    principio: "El miedo a caer, incluso sin haber sufrido una caída reciente, lleva a restringir la actividad física, y esa restricción debilita el equilibrio y aumenta el riesgo real de caída."
+    fuente: "Tinetti y Powell (1993); Zijlstra y colegas (2007), estudio sobre miedo a caer y restricción de actividad."
+    reflexion: >-
+      Es un círculo que se cierra solo: el miedo a caerse hace caminar
+      menos, menos caminar afloja las piernas y el equilibrio, y eso hace
+      más probable la caída que se quería evitar. Romperlo no es ignorar el
+      riesgo, es seguir moviéndose con cuidado en vez de dejar de moverse
+      del todo.

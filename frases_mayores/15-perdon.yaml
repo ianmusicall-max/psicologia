@@ -79,3 +79,15 @@ frases:
       Procesarlo ahora, con toda la distancia que dio el tiempo, puede ser
       incluso más claro que hacerlo en caliente. Nunca es tarde para
       soltar un peso que todavía se carga.
+
+  - id: pdo-07
+    texto: "Lo que más desgasta de una vieja ofensa no es el recuerdo: es darle vueltas una y otra vez."
+    destacar: [darle vueltas]
+    principio: "La rumiación sobre una ofensa pasada, repasarla mentalmente sin resolución, es el mecanismo que sostiene el malestar asociado al rencor, más que el recuerdo del hecho en sí."
+    fuente: "McCullough, Bellah, Kilpatrick y Johnson (2001), estudio sobre rumiación y perdón."
+    reflexion: >-
+      Recordar que algo pasó no hace daño por sí solo. Lo que sostiene el
+      malestar es repasar la escena una y otra vez, imaginando lo que se
+      debería haber dicho o lo que todavía falta resolver. El perdón no
+      borra el recuerdo: le quita a la mente el motivo para seguir
+      dándole vueltas.

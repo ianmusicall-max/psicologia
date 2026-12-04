@@ -80,3 +80,16 @@ frases:
       aprendido. Las dos narraciones son honestas, y elegir cuál contar es
       parte del optimismo. No cambia lo que pasó: cambia qué lugar ocupa en
       la propia historia.
+
+  - id: opt-07
+    texto: "El optimismo se asocia a mejor salud del corazón años después, no solo a mejor ánimo en el momento."
+    destacar: [salud del corazón]
+    principio: "El optimismo disposicional, medido en la mediana edad, se asocia a menor riesgo cardiovascular en el seguimiento de largo plazo, incluso ajustando por otros factores de riesgo conocidos."
+    fuente: "Kubzansky, Sparrow, Vokonas y Kawachi (2001), estudio sobre optimismo y salud cardiovascular."
+    reflexion: >-
+      En este seguimiento de varios años, las personas más optimistas
+      tuvieron menos problemas de corazón que las menos optimistas,
+      incluso descontando otros factores ya conocidos. No se sabe todavía
+      el mecanismo completo: puede ser el cuidado que el optimismo
+      favorece, o algo más directo sobre el cuerpo. La asociación, de
+      todos modos, está firme.

@@ -89,3 +89,16 @@ frases:
       antes hacía bien, y a los setenta ese fallo asusta mucho más que a los
       treinta. Antes de sacar conclusiones conviene mirar cómo viene durmiendo:
       es la causa más común y la más fácil de confundir.
+
+  - id: mem-07
+    texto: "Olvidar algo que se hizo con el televisor encendido y la mente en otra parte no es un fallo de memoria: es atención dividida."
+    destacar: [atención dividida]
+    principio: "Codificar información mientras la atención está dividida entre varias tareas reduce el recuerdo posterior, un efecto que se vuelve más marcado con la edad pero que ocurre a cualquier edad."
+    fuente: "Craik y Byrd (1982); Anderson, Craik y Naveh-Benjamin (1998), hipótesis de la atención dividida."
+    reflexion: >-
+      Guardar las llaves mientras se piensa en otra cosa, o escuchar una
+      indicación con la radio de fondo, deja menos huella que prestarle
+      atención entera a lo que se está haciendo. Eso le pasa a cualquiera,
+      y con los años el costo de dividir la atención se nota un poco más.
+      No es la memoria la que falla primero: es la atención que no se le
+      dio.

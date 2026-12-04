@@ -81,3 +81,16 @@ frases:
       cosas chicas, que se repiten seguido, suman más bienestar en total
       que una fiesta espectacular una vez al año. Vale la pena prestarles
       atención a esas, que son las que más abundan.
+
+  - id: sab-07
+    texto: "Desconfiar de un buen momento, esperando que algo lo arruine, también le resta disfrute mientras pasa."
+    destacar: [también le resta disfrute]
+    principio: "El amortiguamiento de las emociones positivas, la tendencia a desconfiar de un buen momento anticipando que algo saldrá mal, reduce la intensidad y la duración del disfrute, de forma independiente de la frecuencia de los eventos positivos."
+    fuente: "Gilbert, Gilbert e Irons (2004); Quoidbach y colegas (2010), investigación sobre amortiguamiento de las emociones positivas."
+    reflexion: >-
+      No es solo por estar distraído que un buen momento rinde menos: a
+      veces es porque, en el medio, aparece el pensamiento de que algo lo
+      va a arruinar, o la sospecha de no merecerlo del todo. Ese
+      amortiguamiento le resta disfrute al momento mientras todavía está
+      pasando. Dejar que lo bueno sea solo bueno, sin anticipar la
+      factura, también es parte de saborear.

@@ -557,8 +557,12 @@ class TestLasDosPaginas(unittest.TestCase):
             "pt", ROOT / "scripts" / "publicar_turno.py")
         pt = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(pt)
-        de_la_otra = {f.id for f in frases.todas(frases.leer(
-            self._mayores().carpeta_de_frases))}
+        mayores = self._mayores()
+        de_la_otra = {f.id for f in frases.todas(frases.leer(mayores.carpeta_de_frases))}
+        # El turno puede caer en una curiosidad en vez de una frase (ver
+        # `curiosidades.PATRON_TIPO`): también es "de esta página", así que
+        # cuenta igual para esta prueba.
+        de_la_otra |= {c.id for c in curiosidades.leer(mayores.archivo_de_curiosidades)}
         de_siempre = {f.id for f in frases.todas(TEMAS)}
         self.assertFalse(de_la_otra & de_siempre, "los dos bancos comparten un id")
         salida = io.StringIO()
