@@ -142,3 +142,39 @@
   credito: Yoo Chung
   foto_fuente: "https://commons.wikimedia.org/wiki/File:Yangjiajie.jpg"
   licencia: "CC BY-SA 2.5 · https://creativecommons.org/licenses/by-sa/2.5/"
+
+- id: mundo-13
+  lugar: "Petra, Jordania"
+  texto: "En Petra, los nabateos tallaron templos enteros en la piedra rosada del desierto."
+  destacar: [tallaron templos enteros]
+  detalle: "La ciudad se talló directamente en la roca arenisca hace más de dos mil años y servía de cruce de caminos para caravanas de comercio. La fachada más conocida, llamada el Tesoro, mide más de cuarenta metros de alto."
+  pregunta: "¿Qué construcción antigua le dejó una impresión que todavía recuerda?"
+  fuente: https://en.wikipedia.org/wiki/Petra
+  foto: ../assets/curiosidades/petra.jpg
+  credito: D-Stanley
+  foto_fuente: "https://www.flickr.com/photos/79721788@N00/34920138613"
+  licencia: "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/"
+
+- id: mundo-14
+  lugar: "Isla de Socotra, Yemen"
+  texto: "En Socotra, los árboles de sangre de dragón tienen forma de paraguas gigante."
+  destacar: [forma de paraguas gigante]
+  detalle: "Esta isla está tan aislada que un tercio de sus plantas no crece en ningún otro lugar del mundo. La savia roja del árbol de sangre de dragón se usó durante siglos como tinte y como resina."
+  pregunta: "¿Qué planta o árbol de su infancia todavía reconocería en cualquier lugar?"
+  fuente: https://en.wikipedia.org/wiki/Socotra
+  foto: ../assets/curiosidades/socotra.jpg
+  credito: Rod Waddington
+  foto_fuente: "https://www.flickr.com/photos/64607715@N05/11083564084"
+  licencia: "CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/"
+
+- id: mundo-15
+  lugar: "Parque Nacional de los Lagos de Plitvice, Croacia"
+  texto: "En Plitvice, dieciséis lagos se conectan entre sí por cascadas y pasarelas de madera."
+  destacar: [dieciséis lagos]
+  detalle: "Los lagos están escalonados uno encima del otro y conectados por cataratas. El color del agua cambia de turquesa a verde según la luz y los minerales disueltos."
+  pregunta: "¿Qué caminata junto al agua recuerda con más cariño?"
+  fuente: https://en.wikipedia.org/wiki/Plitvice_Lakes_National_Park
+  foto: ../assets/curiosidades/plitvice.jpg
+  credito: Kamil Porembiński
+  foto_fuente: "https://www.flickr.com/photos/22178197@N00/21370034074"
+  licencia: "CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/"
