@@ -503,5 +503,18 @@
   },
   "publicado": true,
   "cuando": "2026-12-03T15:24:05"
+ },
+ "2026-12-04": {
+  "video": "hog-04.mp4",
+  "titulo": "Lo que no se habla no desaparece. Se guarda y sale con intereses.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/2158187514789750",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/17973719010192513",
+   "youtube": "https://youtube.com/shorts/eP-BsGoDpGA",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-04T18:35:24"
  }
 }
