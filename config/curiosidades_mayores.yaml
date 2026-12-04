@@ -106,3 +106,39 @@
   credito: Ajay Suresh
   foto_fuente: "https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_-_Basalt_Columns_(49527744158).jpg"
   licencia: "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/"
+
+- id: mundo-10
+  lugar: "Bahía de Ha Long, Vietnam"
+  texto: "En la bahía de Ha Long, miles de islas de piedra caliza se levantan sobre el agua."
+  destacar: [miles de islas]
+  detalle: "Las casi dos mil islas y afloramientos se formaron por la erosión de roca caliza durante millones de años. Muchas tienen cuevas y playas escondidas que solo se ven acercándose en barco."
+  pregunta: "¿Qué paisaje de agua recuerda haber visto por primera vez con asombro?"
+  fuente: https://en.wikipedia.org/wiki/Ha_Long_Bay
+  foto: ../assets/curiosidades/halong.jpg
+  credito: Flashpacker Travelguide
+  foto_fuente: "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_panorama.jpg"
+  licencia: "CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/"
+
+- id: mundo-11
+  lugar: "Colinas de Chocolate, Filipinas"
+  texto: "En Bohol, más de mil colinas en forma de cono se vuelven marrones en la temporada seca."
+  destacar: [se vuelven marrones]
+  detalle: "Durante la temporada de lluvias las colinas están cubiertas de pasto verde. Cuando llega la sequía, el pasto se seca y toma un color marrón que recuerda al chocolate, de ahí el nombre."
+  pregunta: "¿Qué paisaje cambia de color según la época del año donde usted vive?"
+  fuente: https://en.wikipedia.org/wiki/Chocolate_Hills
+  foto: ../assets/curiosidades/chocolate-hills.jpg
+  credito: P199
+  foto_fuente: "https://commons.wikimedia.org/wiki/File:Chocolate_Hills_overview.JPG"
+  licencia: "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/"
+
+- id: mundo-12
+  lugar: "Zhangjiajie, China"
+  texto: "En Zhangjiajie, miles de columnas de piedra se levantan entre la niebla del bosque."
+  destacar: [columnas de piedra]
+  detalle: "Estas formaciones de arenisca con forma de pilar se fueron esculpiendo durante millones de años por el agua y el viento. El parque inspiró los paisajes flotantes de algunas películas de fantasía."
+  pregunta: "¿Qué paisaje de montaña lo dejó sin palabras la primera vez que lo vio?"
+  fuente: https://en.wikipedia.org/wiki/Zhangjiajie_National_Forest_Park
+  foto: ../assets/curiosidades/zhangjiajie.jpg
+  credito: Yoo Chung
+  foto_fuente: "https://commons.wikimedia.org/wiki/File:Yangjiajie.jpg"
+  licencia: "CC BY-SA 2.5 · https://creativecommons.org/licenses/by-sa/2.5/"
