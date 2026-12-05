@@ -516,5 +516,18 @@
   },
   "publicado": true,
   "cuando": "2026-12-04T18:35:24"
+ },
+ "2026-12-05": {
+  "video": "cam-04.mp4",
+  "titulo": "Cambiar el entorno cuesta menos que cambiar la fuerza de voluntad.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/1475141838154557",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/18118113338037089",
+   "youtube": "https://youtube.com/shorts/Y856f0oiXmQ",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-05T16:48:31"
  }
 }
