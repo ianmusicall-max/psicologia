@@ -529,5 +529,14 @@
   },
   "publicado": true,
   "cuando": "2026-12-05T16:48:31"
+ },
+ "2026-12-06": {
+  "video": "mie-04.mp4",
+  "titulo": "El miedo no te dice que algo es peligroso. Te dice que algo importa.",
+  "salidas": {
+   "aprobacion": "sin respuesta"
+  },
+  "publicado": false,
+  "cuando": "2026-12-06T16:15:50"
  }
 }
