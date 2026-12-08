@@ -538,5 +538,18 @@
   },
   "publicado": false,
   "cuando": "2026-12-06T16:15:50"
+ },
+ "2026-12-07": {
+  "video": "ans-05.mp4",
+  "titulo": "No tienes que calmarte para actuar. Muchas veces es al revés: actuar es lo que te calma.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/2263931221222849",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/18001136360901663",
+   "youtube": "https://youtube.com/shorts/3bwE6Al_igE",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-07T19:20:55"
  }
 }
