@@ -569,5 +569,14 @@
   },
   "publicado": false,
   "cuando": "2026-12-09T16:27:58"
+ },
+ "2026-12-10": {
+  "video": "rup-05.mp4",
+  "titulo": "Revisar su perfil no es información. Es una dosis, y cada visita reinicia el reloj.",
+  "salidas": {
+   "aprobacion": "sin respuesta"
+  },
+  "publicado": false,
+  "cuando": "2026-12-10T05:16:37"
  }
 }
