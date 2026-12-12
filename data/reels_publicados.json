@@ -587,5 +587,14 @@
   },
   "publicado": false,
   "cuando": "2026-12-11T06:44:04"
+ },
+ "2026-12-12": {
+  "video": "fam-05.mp4",
+  "titulo": "No tienes que perdonar a nadie para poder seguir. El perdón es una opción, no un requisito.",
+  "salidas": {
+   "aprobacion": "sin respuesta"
+  },
+  "publicado": false,
+  "cuando": "2026-12-12T07:07:44"
  }
 }
