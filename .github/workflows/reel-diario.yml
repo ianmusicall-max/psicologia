@@ -217,7 +217,11 @@ jobs:
             data/reels/*.mp4
             data/reels/*.caption.txt
             !data/reels/ultimo.mp4
-          retention-days: 90
+          # Bajado de 90 a 7 dias el 13/12/2026: a 40-50 MB por dia, 90 dias
+          # llenaba solo el espacio gratis de Actions de toda la cuenta
+          # (0,5 GB). El reel ya queda en el repo (ultimo.mp4 versionado);
+          # esto es solo el respaldo de los ultimos dias.
+          retention-days: 7
           if-no-files-found: ignore
 
       - name: Guardar las voces
