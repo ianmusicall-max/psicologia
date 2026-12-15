@@ -614,5 +614,14 @@
   },
   "publicado": false,
   "cuando": "2026-12-14T05:36:30"
+ },
+ "2026-12-15": {
+  "video": "ami-05.mp4",
+  "titulo": "No hace falta una conversación profunda. Hace falta volver a aparecer.",
+  "salidas": {
+   "aprobacion": "sin respuesta"
+  },
+  "publicado": false,
+  "cuando": "2026-12-15T11:41:13"
  }
 }
