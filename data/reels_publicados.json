@@ -632,5 +632,14 @@
   },
   "publicado": false,
   "cuando": "2026-12-16T05:57:01"
+ },
+ "2026-12-17": {
+  "video": "red-05.mp4",
+  "titulo": "La envidia te está señalando algo que quieres. Eso es información.",
+  "salidas": {
+   "aprobacion": "sin respuesta"
+  },
+  "publicado": false,
+  "cuando": "2026-12-17T16:24:18"
  }
 }
