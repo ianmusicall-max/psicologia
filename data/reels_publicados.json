@@ -641,5 +641,18 @@
   },
   "publicado": false,
   "cuando": "2026-12-17T16:24:18"
+ },
+ "2026-12-18": {
+  "video": "cam-05.mp4",
+  "titulo": "Los cambios que duran son aburridos y chicos. Los grandes se abandonan.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/1130724923115747",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/18662025886043745",
+   "youtube": "https://youtube.com/shorts/eEQ77Wj4ZBM",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-18T15:00:43"
  }
 }
