@@ -654,5 +654,14 @@
   },
   "publicado": true,
   "cuando": "2026-12-18T15:00:43"
+ },
+ "2026-12-19": {
+  "video": "ans-06.mp4",
+  "titulo": "La mente que quiere adelantarse",
+  "salidas": {
+   "aprobacion": "sin respuesta"
+  },
+  "publicado": false,
+  "cuando": "2026-12-19T18:48:12"
  }
 }
