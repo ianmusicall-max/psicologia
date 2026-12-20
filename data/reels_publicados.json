@@ -667,5 +667,14 @@
   },
   "publicado": true,
   "cuando": "2026-12-19T20:05:10"
+ },
+ "2026-12-20": {
+  "video": "rup-06.mp4",
+  "titulo": "Escribir lo que pasó le sirve a casi todo el mundo. A quien ya le está dando vueltas, lo hunde más.",
+  "salidas": {
+   "aprobacion": "sin respuesta"
+  },
+  "publicado": false,
+  "cuando": "2026-12-20T17:01:18"
  }
 }
