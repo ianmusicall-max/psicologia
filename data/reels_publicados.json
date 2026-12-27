@@ -721,5 +721,14 @@
   },
   "publicado": false,
   "cuando": "2026-12-25T17:20:05"
+ },
+ "2026-12-26": {
+  "video": "hab-07.mp4",
+  "titulo": "El entorno gana. Si quieres cambiar, no discutas con tu voluntad: cambia lo que tienes a la mano.",
+  "salidas": {
+   "aprobacion": "sin respuesta"
+  },
+  "publicado": false,
+  "cuando": "2026-12-26T19:08:58"
  }
 }
