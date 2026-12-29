@@ -369,9 +369,11 @@ estilo.
 toca, así que se programa una sola vez. Es idempotente: si en esa hora ya
 salió un post, no publica otro.
 
-**Es el único camino que publica sin aprobación**, y entró para esto: ocho
-aprobaciones diarias en el teléfono no son un sistema que alguien use. El
-botón del bot sigue existiendo para publicar a mano.
+**Es el único camino de las frases que publica sin aprobación**, y entró para
+esto: ocho aprobaciones diarias en el teléfono no son un sistema que alguien
+use. El botón del bot sigue existiendo para publicar a mano. (El reel del día
+-`scripts/reel_del_dia.py`, más abajo- también publica sin aprobación desde
+el 2026-12-29, pero es un camino aparte: no toca el banco de frases.)
 
 En la Mac, para que corra cada hora:
 

@@ -1,9 +1,15 @@
 """El bot: qué botones hay y qué contesta cada uno.
 
-La regla que no se toca: **nada se publica sin que aprietes Publicar**. Las
-tareas del menú muestran, cuentan y comprueban; lo único que llega a Facebook
-sale de ese botón, y hay dos pruebas que lo exigen: una manda texto suelto y
-otra lee el AST de este archivo y cuenta los caminos que publican.
+La regla que no se toca PARA LAS FRASES: **nada se publica sin que aprietes
+Publicar**. Las tareas del menú muestran, cuentan y comprueban; lo único que
+llega a Facebook desde este archivo sale de ese botón, y hay dos pruebas que
+lo exigen: una manda texto suelto y otra lee el AST de este archivo y cuenta
+los caminos que publican.
+
+El reel es otra cosa: el botón «Armar el video» (`video`, abajo) dispara
+`scripts/reel_del_dia.py` aparte, y ese script publica derecho -sin pedir
+otra confirmación- desde el 2026-12-29. Apretar ese botón YA es la decisión;
+no hay un segundo «Publicar» después.
 
 Tampoco le hace caso a nadie más: solo atiende el chat de TELEGRAM_CHAT_ID. El
 nombre de un bot se puede encontrar, así que sin ese filtro cualquiera podría
@@ -336,11 +342,13 @@ def como_va_el_libro(pagina: Optional[Pagina] = None) -> str:
 
 
 def video(pagina: Optional[Pagina] = None) -> str:
-    """Arma el reel del día y te lo manda para que lo apruebes.
+    """Arma el reel del día y lo publica, sin preguntar.
 
     Es el MISMO camino que el turno de las 14 (`scripts/reel_del_dia.py`), no
     una copia: si cada uno hiciera lo suyo, el día que esto cambie se arregla
-    uno y el otro se queda con la forma vieja.
+    uno y el otro se queda con la forma vieja. `reel_del_dia.py` publica
+    derecho por defecto desde el 2026-12-29; este botón no le pasa ningún
+    argumento, así que hereda ese default tal cual.
 
     Se lanza aparte y no se espera: armar un reel tarda varios minutos y el
     bot tiene que seguir contestando. `start_new_session` lo desprende, así
@@ -367,8 +375,9 @@ def video(pagina: Optional[Pagina] = None) -> str:
     subprocess.Popen([sys.executable, str(guion)], cwd=str(guion.parent.parent),
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                      start_new_session=True)
-    return ("Voy a armar el video. Tarda unos minutos: te llega acá con dos "
-            "botones y no sale a ningún lado hasta que aprietes Publicar.")
+    return ("Voy a armar el video. Tarda unos minutos y sale derecho en "
+            "Facebook, Instagram y YouTube, sin pedirte permiso: te aviso "
+            "acá con los enlaces cuando esté.")
 
 
 # clave: (etiqueta del botón, cómo se nombra en una frase, qué contesta, tarda)

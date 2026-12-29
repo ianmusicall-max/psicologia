@@ -1,14 +1,20 @@
 # Un reel por dia, a las 14:00 de Lima, en Facebook, Instagram y YouTube.
 #
-# Lo pidio el usuario el 2026-10-24. **El reel NO se publica solo**: se arma,
-# llega al chat de Telegram con dos botones y sale recien cuando se aprueba
-# -pedido del mismo dia, unas horas despues-. Las frases siguen saliendo por
-# su turno sin aprobacion, que es otra decision y no se toco.
+# Lo pidio el usuario el 2026-12-29: publicar derecho, sin preguntar por
+# Telegram. Hasta ese dia el reel se armaba y esperaba un «Publicar» -pedido
+# el 2026-10-24-, asi que el `sin_aprobar` de abajo paso de `false` a `true`:
+# el turno de las 14 publica solo, en las tres plataformas, y el boton
+# «Armar el video» del bot hace lo mismo. Las frases siguen saliendo por su
+# turno sin aprobacion, que es otra decision y no se toco.
 #
-# El turno espera la respuesta hasta dos horas (`diario.ESPERA_APROBACION`) y
-# eso no cuesta nada: el repositorio es publico, asi que los minutos de
-# Actions son libres. Si no se contesta, el reel queda armado y guardado, y
-# publicarlo despues no vuelve a pagar la voz.
+# El pedido de permiso no se borro del codigo -sigue en `pedir_permiso`-:
+# queda como un camino manual, para una corrida de Actions donde se tilde
+# esa entrada en `false` a proposito. `reel_del_dia.py` ya trae
+# `--sin-aprobar` como default, asi que el `if` de abajo solo tiene trabajo
+# cuando la entrada dice EXACTAMENTE «false»: ahi agrega `--no-sin-aprobar`.
+# En el turno automatico y en el boton del bot esa entrada llega vacia -no
+# hay `inputs` fuera de un `workflow_dispatch`- y no agrega nada, que es
+# justo el default de hoy.
 #
 # El mismo camino lo corre el boton del bot. Si cada uno hiciera lo suyo, el
 # dia que esto cambie se arregla uno y el otro se queda con la forma vieja.
@@ -95,10 +101,10 @@ on:
         type: boolean
         default: false
       sin_aprobar:
-        description: "Publicar sin pedir permiso por Telegram"
+        description: "Publicar sin pedir permiso por Telegram (false: pedirlo)"
         required: false
         type: boolean
-        default: false
+        default: true
 
 permissions:
   # Para volver a subir data/reels_publicados.json. Sin esto, el segundo
@@ -152,9 +158,10 @@ jobs:
           key: voz-${{ github.run_id }}
           restore-keys: voz-
 
-      # Espera tu respuesta: el tope del paso tiene que ser mayor que
-      # `diario.ESPERA_APROBACION` (dos horas) o el turno moriria esperando.
-      - name: Armar el reel, mandarlo a aprobar y publicarlo
+      # El tope sigue por encima de `diario.ESPERA_APROBACION` (dos horas) por
+      # si esta corrida es la que pidio permiso a mano (`sin_aprobar: false`):
+      # ese camino si espera tu respuesta, y el turno no puede morir esperando.
+      - name: Armar el reel y publicarlo
         timeout-minutes: 180
         env:
           # Lo que se escribe en el formulario viaja por env y NO interpolado
@@ -176,7 +183,11 @@ jobs:
           if [ "${{ inputs.sin_youtube }}" = "true" ]; then ARGS+=(--sin-youtube); fi
           if [ "${{ inputs.sin_facebook }}" = "true" ]; then ARGS+=(--sin-facebook); fi
           if [ "${{ inputs.sin_instagram }}" = "true" ]; then ARGS+=(--sin-instagram); fi
-          if [ "${{ inputs.sin_aprobar }}" = "true" ]; then ARGS+=(--sin-aprobar); fi
+          # `reel_del_dia.py` ya publica derecho por default: esto solo
+          # agrega algo cuando se pide lo contrario a mano, tildando esta
+          # entrada en `false`. Vacio -el turno automatico, sin `inputs`- no
+          # entra acá, que es justo lo que se quiere.
+          if [ "${{ inputs.sin_aprobar }}" = "false" ]; then ARGS+=(--no-sin-aprobar); fi
           if [ "${{ inputs.solo_probar }}" = "true" ]; then ARGS+=(--probar); fi
           python scripts/reel_del_dia.py "${ARGS[@]}"
 

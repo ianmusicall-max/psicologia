@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Arma el reel del dia, te lo manda para que lo apruebes, y lo publica.
+"""Arma el reel del dia y lo publica, derecho, en las tres plataformas.
 
-    reel_del_dia.py                  arma uno, te lo manda y espera tu boton
+    reel_del_dia.py                  arma uno y lo publica sin preguntar
     reel_del_dia.py --ver            dice que haria, sin armar ni publicar
     reel_del_dia.py --video X.mp4    publica uno que ya esta armado
     reel_del_dia.py --sin-youtube    saltea una plataforma
-    reel_del_dia.py --sin-aprobar    publica sin preguntarte (como era antes)
+    reel_del_dia.py --no-sin-aprobar pide permiso por Telegram (como era antes)
 
-**NADA SE PUBLICA SIN QUE LO APRUEBES.** El reel se arma, llega al chat con
-dos botones y recien sale cuando apretas Publicar. Lo pidio el usuario el
-2026-10-24: «antes de publicar el reel muestramelo en el bot y yo lo
-aprobare». Las frases siguen saliendo solas, que es otra decision y no se
+**PUBLICA SOLO, SIN PREGUNTAR.** Lo pidio el usuario el 2026-12-29, en
+Facebook, Instagram y YouTube: antes -pedido el 2026-10-24- el reel se
+armaba y esperaba un «Publicar» por Telegram; eso ya no es lo que corre por
+defecto. Las frases siguen saliendo solas, que es otra decision y no se
 toco.
 
-Si no contestas, el reel NO sale y queda armado: publicarlo mas tarde no
-vuelve a pagar la voz.
+El pedido de permiso sigue andando como camino manual: corriendo esto con
+`--no-sin-aprobar` -o el turno de Actions con la entrada `sin_aprobar` en
+`false`- el reel se arma, llega al chat con dos botones y recien sale cuando
+se aprueba. Si no contestas asi, el reel NO sale y queda armado: publicarlo
+mas tarde no vuelve a pagar la voz.
 
 Es UN solo camino con dos disparadores: el turno de las 14 y el boton del bot.
 Si cada uno hiciera lo suyo, el dia que esto cambie se arregla uno y el otro
@@ -546,8 +549,13 @@ def main(argv=None) -> int:
                     help="comprobar las credenciales de las tres. No publica")
     ap.add_argument("--otra-vez", action="store_true",
                     help="armar otro aunque hoy ya haya salido uno")
-    ap.add_argument("--sin-aprobar", action="store_true",
-                    help="publicar sin pedirte permiso (como era antes)")
+    # Default `True` desde el 2026-12-29: publica derecho. `--no-sin-aprobar`
+    # es la forma de pedir el camino viejo -el chat con dos botones- en una
+    # corrida puntual, a mano o desde Actions.
+    ap.add_argument("--sin-aprobar", action=argparse.BooleanOptionalAction,
+                    default=True,
+                    help="publicar sin pedirte permiso (default). "
+                         "--no-sin-aprobar pide permiso por Telegram")
     for cual in PLATAFORMAS:
         ap.add_argument("--sin-%s" % cual, action="store_true",
                         help="no publicar en %s" % cual)
@@ -579,9 +587,9 @@ def main(argv=None) -> int:
         print("Fondo: %s" % ("los clips de data/fondos" if hay_clips()
                              else "el papel de la marca (no hay clips)"))
         print("Lo publicaria en: %s" % ", ".join(donde))
-        print("Antes te lo mandaria al chat para que lo apruebes."
+        print("Antes te lo mandaria al chat para que lo apruebes (--no-sin-aprobar)."
               if not args.sin_aprobar else
-              "Lo publicaria sin pedirte permiso (--sin-aprobar).")
+              "Lo publicaria sin pedirte permiso.")
         print("Con --ver no hice nada.")
         return 0
 

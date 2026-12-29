@@ -5653,9 +5653,14 @@ class TestPublicarUnReelQueYaEstaArmado(unittest.TestCase):
 
 
 class TestNadaSaleSinQueLoApruebes(unittest.TestCase):
-    """El reel se arma, llega al chat con dos botones y sale recién cuando
-    aprietas Publicar. Pedido 2026-10-24: «antes de publicar el reel
-    muestramelo en el bot y yo lo aprobare». Las frases NO cambiaron."""
+    """El mecanismo de aprobación -pedido 2026-10-24: «antes de publicar el
+    reel muestramelo en el bot y yo lo aprobare»- sigue andando como camino
+    MANUAL: con `--no-sin-aprobar` el reel se arma, llega al chat con dos
+    botones y sale recién cuando aprietas Publicar. Desde el 2026-12-29 el
+    default es publicar derecho (ver `TestElReelPublicaSinPreguntar`), así
+    que estas pruebas construyen `sin_aprobar=False` a mano -el pedido
+    explícito de aprobación- y no dependen de cuál sea el default de hoy.
+    Las frases NO cambiaron."""
 
     FLUJO = ROOT / ".github" / "workflows" / "reel-diario.yml"
 
@@ -5708,7 +5713,8 @@ class TestNadaSaleSinQueLoApruebes(unittest.TestCase):
         self.assertEqual(anotar.call_args[0][2], {"aprobacion": "sin respuesta"})
 
     def test_sin_aprobar_publica_derecho(self):
-        # La forma vieja sigue estando, para una corrida a mano.
+        # Es el default de hoy (ver TestElReelPublicaSinPreguntar); acá se
+        # pide a mano para probar el mecanismo sin depender de ese default.
         pide, pub, _anotar = self._correr("ok", sin_aprobar=True)
         pide.assert_not_called()
         pub.assert_called_once()
@@ -5859,18 +5865,25 @@ class TestNadaSaleSinQueLoApruebes(unittest.TestCase):
                 bot.aprobar_el_reel("ok:k9")
             self.assertIn("Aprobado", dice.call_args[0][0])
 
-    def test_el_turno_pide_permiso_salvo_que_le_digas_que_no(self):
+    def test_el_turno_publica_derecho_salvo_que_pidas_permiso(self):
+        # Desde el 2026-12-29 el default es publicar sin preguntar; pedir
+        # permiso es el camino manual, tildando esta entrada en `false`.
         import yaml as _yaml
         d = _yaml.safe_load(self.FLUJO.read_text(encoding="utf-8"))
-        self.assertIn("sin_aprobar", d[True]["workflow_dispatch"]["inputs"])
+        entrada = d[True]["workflow_dispatch"]["inputs"]["sin_aprobar"]
+        self.assertTrue(entrada["default"])
         paso = [s for s in d["jobs"]["reel"]["steps"]
                 if "reel_del_dia.py" in (s.get("run") or "")][0]
-        # La bandera aparece SOLO dentro del `if` de la entrada: si estuviera
-        # suelta, el turno de las 14 publicaría sin preguntar.
+        # `--no-sin-aprobar` aparece SOLO dentro del `if` de la entrada en
+        # `false`: si estuviera suelta, el turno de las 14 pediría permiso.
         for linea in paso["run"].splitlines():
-            if "--sin-aprobar" in linea:
-                self.assertIn("inputs.sin_aprobar", linea)
-        # Y el paso tiene que poder esperar más que la espera del script.
+            if "--no-sin-aprobar" in linea:
+                self.assertIn('inputs.sin_aprobar }}" = "false"', linea)
+        # El turno automático -sin `inputs`- no tiene que agregar nada: el
+        # default del propio script (`reel_del_dia.py`) ya alcanza.
+        self.assertNotIn('"${{ inputs.sin_aprobar }}" = "true"', paso["run"])
+        # Y el paso tiene que poder esperar más que la espera del script, por
+        # si esta corrida es la que pidió permiso a mano.
         from src import diario
         self.assertGreater(paso["timeout-minutes"] * 60,
                            diario.ESPERA_APROBACION)
@@ -5907,6 +5920,40 @@ class TestNadaSaleSinQueLoApruebes(unittest.TestCase):
         self.assertIn("solas", bot.BIENVENIDA)
         self.assertNotIn("no salen solas", bot.BIENVENIDA)
         self.assertIn("Publicar", bot.BIENVENIDA)
+
+
+class TestElReelPublicaSinPreguntar(unittest.TestCase):
+    """Pedido 2026-12-29: publicar derecho, sin preguntar por Telegram, en
+    Facebook, Instagram y YouTube. Pedir permiso sigue existiendo pero pasó
+    a ser el camino manual (`--no-sin-aprobar`, o `sin_aprobar: false` en el
+    formulario de Actions): ver TestNadaSaleSinQueLoApruebes."""
+
+    def test_sin_banderas_el_default_es_no_preguntar(self):
+        rdd = _script("rddnop1", "reel_del_dia.py")
+        salida = io.StringIO()
+        with contextlib.redirect_stdout(salida):
+            rdd.main(["--ver"])
+        self.assertIn("sin pedirte permiso", salida.getvalue())
+
+    def test_no_sin_aprobar_pide_permiso_por_telegram(self):
+        rdd = _script("rddnop2", "reel_del_dia.py")
+        salida = io.StringIO()
+        with contextlib.redirect_stdout(salida):
+            rdd.main(["--ver", "--no-sin-aprobar"])
+        self.assertIn("te lo mandaria al chat para que lo apruebes",
+                      salida.getvalue())
+
+    def test_el_boton_del_bot_hereda_el_default_sin_pasar_nada(self):
+        # `bot.video()` no le agrega ninguna bandera al subprocess: hereda el
+        # default de `reel_del_dia.py` tal cual, sin una copia que mantener.
+        from src import diario
+        with mock.patch.object(diario, "ya_salio_hoy", return_value={}), \
+                mock.patch.object(diario, "corriendo", return_value=False), \
+                mock.patch("subprocess.Popen") as popen:
+            bot.video()
+        argv = popen.call_args[0][0]
+        self.assertNotIn("--sin-aprobar", argv)
+        self.assertNotIn("--no-sin-aprobar", argv)
 
 
 class TestInstagramSeBajaElReel(unittest.TestCase):
