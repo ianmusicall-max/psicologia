@@ -761,5 +761,18 @@
   },
   "publicado": true,
   "cuando": "2026-12-29T14:21:31"
+ },
+ "2026-12-30": {
+  "video": "dis-07.mp4",
+  "titulo": "Un chiste a tiempo repara más que una hora de explicaciones.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/1501143598826985",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/18124632143121056",
+   "youtube": "https://youtube.com/shorts/TvCShSKemMg",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-30T16:43:33"
  }
 }
