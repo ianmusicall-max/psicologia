@@ -774,5 +774,18 @@
   },
   "publicado": true,
   "cuando": "2026-12-30T16:43:33"
+ },
+ "2026-12-31": {
+  "video": "red-07.mp4",
+  "titulo": "Compararte contigo de hace un año es la única comparación con datos reales.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/4560261324286700",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/18008480301010228",
+   "youtube": "https://youtube.com/shorts/hYjrcY_8ses",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2026-12-31T17:52:24"
  }
 }
