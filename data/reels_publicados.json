@@ -787,5 +787,18 @@
   },
   "publicado": true,
   "cuando": "2026-12-31T17:52:24"
+ },
+ "2027-01-01": {
+  "video": "hog-07.mp4",
+  "titulo": "Los pequeños ruidos no son pequeños cuando son todos los días.",
+  "salidas": {
+   "facebook": "https://www.facebook.com/reel/1211017428064693",
+   "historia": "1 tarjeta",
+   "instagram": "https://www.instagram.com/reel/18513897265111217",
+   "youtube": "https://youtube.com/shorts/vnDYNnyDbvM",
+   "drive": "no: el token no tiene el permiso de Drive todavía"
+  },
+  "publicado": true,
+  "cuando": "2027-01-01T14:05:00"
  }
 }
